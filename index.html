@@ -272,12 +272,29 @@ for(let i=0;i<treeCount;i++){
   treeColor.setHSL(.29+Math.random()*.07,.22+Math.random()*.18,.19+Math.random()*.13);
   canopyInstances.setColorAt(canopyIndex++,treeColor);
  }
- foliageTrees.push({x,z,phase:Math.random()*6.28,amount:.012+Math.random()*.018});
+ foliageTrees.push({x,z,phase:Math.random()*6.28,amount:.012+Math.random()*.018,fade:1});
 }
 trunkInstances.instanceMatrix.needsUpdate=true;branchInstances.instanceMatrix.needsUpdate=true;canopyInstances.instanceMatrix.needsUpdate=true;
 if(trunkInstances.instanceColor)trunkInstances.instanceColor.needsUpdate=true;
 if(canopyInstances.instanceColor)canopyInstances.instanceColor.needsUpdate=true;
 scene.add(trunkInstances,branchInstances,canopyInstances);
+// Cache base transforms so each nearby tree can smoothly shrink out of the camera view.
+const treeFadeBases={trunks:[],branches:[],canopies:[]};
+for(let i=0;i<treeCount;i++){const m=new THREE.Matrix4();trunkInstances.getMatrixAt(i,m);treeFadeBases.trunks.push(m.clone());}
+for(let i=0;i<treeCount*5;i++){const m=new THREE.Matrix4();branchInstances.getMatrixAt(i,m);treeFadeBases.branches.push(m.clone());}
+for(let i=0;i<treeCount*11;i++){const m=new THREE.Matrix4();canopyInstances.getMatrixAt(i,m);treeFadeBases.canopies.push(m.clone());}
+const fadeDummy=new THREE.Object3D(),fadePosition=new THREE.Vector3(),fadeQuaternion=new THREE.Quaternion(),fadeScale=new THREE.Vector3();
+function updateTreeCameraFade(){
+ const fadeStart=5.2,fadeEnd=10.5;
+ for(let i=0;i<foliageTrees.length;i++){
+  const tree=foliageTrees[i],dist=Math.hypot(tree.x-camera.position.x,tree.z-camera.position.z);
+  const t=THREE.MathUtils.clamp((dist-fadeStart)/(fadeEnd-fadeStart),0,1),smooth=t*t*(3-2*t),factor=.12+.88*smooth;
+  if(Math.abs(factor-tree.fade)<.012)continue;tree.fade=factor;
+  const apply=(mesh,bases,start,count)=>{for(let j=0;j<count;j++){bases[start+j].decompose(fadePosition,fadeQuaternion,fadeScale);fadeDummy.position.copy(fadePosition);fadeDummy.quaternion.copy(fadeQuaternion);fadeDummy.scale.copy(fadeScale).multiplyScalar(factor);fadeDummy.updateMatrix();mesh.setMatrixAt(start+j,fadeDummy.matrix);}};
+  apply(trunkInstances,treeFadeBases.trunks,i,1);apply(branchInstances,treeFadeBases.branches,i*5,5);apply(canopyInstances,treeFadeBases.canopies,i*11,11);
+ }
+ trunkInstances.instanceMatrix.needsUpdate=true;branchInstances.instanceMatrix.needsUpdate=true;canopyInstances.instanceMatrix.needsUpdate=true;
+}
 // FOREST DETAIL PASS: layered broad leaves, understory ferns and fractured rock scatter.
 const leafShape=new THREE.Shape();leafShape.moveTo(0,-.62);leafShape.quadraticCurveTo(.48,-.18,0,.68);leafShape.quadraticCurveTo(-.42,-.12,0,-.62);
 const leafGeo=new THREE.ShapeGeometry(leafShape,8);leafGeo.rotateX(-Math.PI/2);
@@ -602,7 +619,8 @@ function update(dt){visualClock.time+=dt;
  if(hitStopFrames>0){hitStopFrames--;return;}
  for(let i=impactDebris.length-1;i>=0;i--){const d=impactDebris[i];d.life-=dt;d.vel.y-=12*dt;d.mesh.position.addScaledVector(d.vel,dt);d.mesh.rotation.x+=d.spin.x*dt;d.mesh.rotation.y+=d.spin.y*dt;if(d.mesh.position.y<.18){d.mesh.position.y=.18;d.vel.y*=-.28;d.vel.x*=.72;d.vel.z*=.72;}if(d.life<=0){scene.remove(d.mesh);impactDebris.splice(i,1);}}
 for(const mixer of eclipseModelMixers)mixer.update(dt);for(const m of rippleMats)m.uniforms.uTime.value=visualClock.time;for(const h of heatHaze)h.material.uniforms.uTime.value=visualClock.time;
- // Instanced canopy has no per-tree Group; keep the foliage stable to avoid invalid references.
+ // Trees close to the camera smoothly shrink back, keeping the soldier visible.
+ updateTreeCameraFade();
  grassGroup.rotation.z=Math.sin(visualClock.time*.42)*.006;
  redLight.intensity=31+Math.sin(visualClock.time*2.1)*3.5;eclipseGlow.intensity=61+Math.sin(visualClock.time*.35)*5;
  for(const p of smoke){p.phase+=dt*.22;p.mesh.position.y=p.baseY+Math.sin(visualClock.time*.55+p.phase)*.42;p.mesh.position.x+=Math.sin(visualClock.time*.18+p.phase)*dt*.12;p.mesh.material.opacity=.07+.045*(.5+.5*Math.sin(visualClock.time*.7+p.phase));}
