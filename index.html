@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="2.1.1"><title>ECLIPSE 2.1.1 — Vesper Realism</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="2.2.0"><title>ECLIPSE 2.2.0 — Vesper Realism</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -63,7 +63,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 </head>
 <body>
 <div id="hud">
-<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 2.1.1 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
+<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 2.2.0 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
 <div id="objective" class="panel"><b>VESPER OUTPOST</b><br><span class="small">ESCUADRÓN ECLIPSE · Sobrevive junto a tu unidad.</span></div>
 <div id="message"></div><div id="missionToast" class="panel" style="display:none;position:absolute;left:50%;top:54%;transform:translateX(-50%);text-align:center;z-index:3"></div><div id="bossHud" class="panel"><b id="bossTitle">ABOMINATION</b><div class="bar"><div class="fill" id="bossBar"></div></div><span id="bossPhase">AMENAZA MAYOR</span></div><div id="miniWrap" class="panel"><canvas id="mini" width="120" height="120"></canvas><div class="small">MAPA VESPER</div></div><div id="stick"><div id="nub"></div></div>
 <div id="bottom"><div class="panel health">INTEGRIDAD <b id="hp">100</b>%<div class="bar"><div class="fill" id="hpbar"></div></div><div class="small" id="weapon">RIFLE MK.1 · 30/30</div><div class="small" id="levelInfo">NIVEL 1 · XP 0/150</div></div><div class="controls"><button id="ability">PODER</button><button id="dodge">ESQUIVA</button><button id="special">ESPECIAL</button><button id="melee">HOJA</button><button id="reload">RECARGA</button><button id="fire">FUEGO</button></div></div>
@@ -75,7 +75,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 <div class="actions"><button id="equipBlade">EQUIPAR HOJA</button><button id="upgrade">MEJORAR RIFLE · 50 CR / 2 NÚC</button></div>
 <div class="actions"><button id="craftArmor">ARMADURA · 80 CR / 2 NÚC</button><button id="craftMed">FABRICAR BOTIQUÍN · 35 CR</button></div><div class="actions"><button id="useMed">USAR BOTIQUÍN · +45 HP</button><button id="saveGame">GUARDAR PARTIDA</button></div><div class="actions"><button id="closeBag2">VOLVER</button></div>
 <p class="dim">Mejorar consume créditos y núcleos. El botín se recupera al derrotar enemigos.</p></div></div>
-<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 2.1.1</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.</p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
+<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 2.2.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.</p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
 <script>
 window.__eclipseModuleReady=false;
 window.addEventListener('error',function(e){
@@ -170,7 +170,22 @@ const terrainGeo=new THREE.PlaneGeometry(160,160,96,96);const terrainPos=terrain
 for(let v=0;v<terrainPos.count;v++){const x=terrainPos.getX(v),z=terrainPos.getY(v);terrainPos.setZ(v,Math.sin(x*.12)*.055+Math.cos(z*.1)*.045+Math.sin((x+z)*.23)*.018)}
 terrainGeo.computeVertexNormals();
 const floor=new THREE.Mesh(terrainGeo,groundMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.05;floor.receiveShadow=true;scene.add(floor);
-for(let i=0;i<24;i++){let h=2+Math.random()*7;let m=new THREE.Mesh(new THREE.BoxGeometry(1.8,h,1.8),new THREE.MeshStandardMaterial({color:i%3===0?0x30363a:0x17232b,roughness:.9}));m.position.set((Math.random()-.5)*65,h/2,(Math.random()-.5)*65);m.castShadow=true;m.receiveShadow=true;scene.add(m)}
+// VESPER: ruined colony architecture, layered alloy pylons and fractured transit structures.
+const ruinMetal=new THREE.MeshPhysicalMaterial({color:0x27343a,metalness:.72,roughness:.48,clearcoat:.22});
+const ruinEdge=new THREE.MeshStandardMaterial({color:0x66777a,metalness:.78,roughness:.32});
+const ruinGlow=new THREE.MeshStandardMaterial({color:0x6fc6c7,emissive:0x1b6669,emissiveIntensity:1.15});
+const ruinCount=isMobileVisual?10:18;
+for(let i=0;i<ruinCount;i++){
+ const a=Math.random()*Math.PI*2,r=23+Math.random()*42,x=Math.cos(a)*r,z=Math.sin(a)*r,h=3.2+Math.random()*6.5;
+ const ruin=new THREE.Group();ruin.position.set(x,0,z);ruin.rotation.y=Math.random()*Math.PI;
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.52,.78,h,6,1),ruinMetal);shaft.position.y=h*.5;shaft.castShadow=true;shaft.receiveShadow=true;ruin.add(shaft);
+ const collar=new THREE.Mesh(new THREE.CylinderGeometry(.88,.88,.22,8),ruinEdge);collar.position.y=h*.28;ruin.add(collar);
+ const brokenCap=new THREE.Mesh(new THREE.CylinderGeometry(.65,.95,.48,5,1),ruinMetal);brokenCap.position.set((Math.random()-.5)*.35,h+.12,(Math.random()-.5)*.35);brokenCap.rotation.z=(Math.random()-.5)*.28;ruin.add(brokenCap);
+ for(let k=0;k<3;k++){const rib=new THREE.Mesh(new THREE.BoxGeometry(.1,h*.72,.12),ruinEdge);rib.position.set(Math.cos(k*2.094)*.58,h*.52,Math.sin(k*2.094)*.58);ruin.add(rib)}
+ const beacon=new THREE.Mesh(new THREE.BoxGeometry(.12,.65,.12),ruinGlow);beacon.position.set(0,h*.72,-.57);ruin.add(beacon);
+ scene.add(ruin);
+ if(i%3===0){const beam=new THREE.Mesh(new THREE.BoxGeometry(5.5,.32,.42),ruinMetal);beam.position.set(x+2.2,h*.72,z);beam.rotation.y=ruin.rotation.y+.28;beam.rotation.z=(Math.random()-.5)*.18;beam.castShadow=true;scene.add(beam)}
+}
 // VESPER OPEN WORLD: broad terrain dressing, alien growth, wreckage and navigable landmarks.
 // Se conserva groundMat procedural definido arriba para el terreno.
 for(let i=0;i<115;i++){const a=Math.random()*Math.PI*2,r=9+Math.random()*75,x=Math.cos(a)*r,z=Math.sin(a)*r;const rockMat=new THREE.MeshPhysicalMaterial({color:[0x303a3b,0x41433e,0x202d32,0x4b5148][i%4],roughness:.88+Math.random()*.1,metalness:.015,bumpMap:bumpTex,bumpScale:.035});const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.45+Math.random()*1.5,1),rockMat);rock.position.set(x,.25,z);rock.scale.set(.8+Math.random()*.8,.45+Math.random()*.8,.8+Math.random()*.8);rock.rotation.set(Math.random(),Math.random()*6,Math.random());rock.castShadow=true;rock.receiveShadow=true;scene.add(rock)}
@@ -347,6 +362,17 @@ if(type==='stalker'){for(let side of [-1,1]){let blade=box(g,.12,1.1,.18,enemyGl
 for(const side of [-1,1]){const mandible=box(g,.12,.34,.16,enemyDark,side*.19,1.28,-.42);mandible.rotation.z=side*.42;const forearm=box(g,.18,.62,.2,enemyDark,side*.77,.42,-.18);forearm.rotation.z=side*.2;const hook= new THREE.Mesh(new THREE.ConeGeometry(.11,.42,6),enemyGlow);hook.position.set(side*.78,.08,-.34);hook.rotation.x=Math.PI;g.add(hook)}
 for(let q=0;q<3;q++){const tendon=new THREE.Mesh(new THREE.CylinderGeometry(.035,.07,.75,6),enemyDark);tendon.position.set((q-1)*.22,1.95,.28);tendon.rotation.x=-.55;g.add(tendon)}
 const jaw=sphere(g,.22,enemyDark,0,1.28,-.39);jaw.scale.set(1,.45,.7);
+// High-detail creature pass: layered chitin plates, exposed bio-mechanics and emissive fissures.
+const chitin=new THREE.MeshPhysicalMaterial({color:type==='brute'?0x263b37:0x35433d,metalness:.24,roughness:.38,clearcoat:.62,clearcoatRoughness:.24});
+const bone=new THREE.MeshStandardMaterial({color:0x8b9380,roughness:.72});
+for(const side of [-1,1]){
+ const shoulder=new THREE.Mesh(new THREE.SphereGeometry(.34,14,10),chitin);shoulder.position.set(side*.58,1.2,.02);shoulder.scale.set(1.15,.72,1.22);g.add(shoulder);
+ const forePlate=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.32,3,7),chitin);forePlate.position.set(side*.77,.55,-.13);forePlate.rotation.z=side*.28;g.add(forePlate);
+ for(let rib=0;rib<3;rib++){const seam=new THREE.Mesh(new THREE.BoxGeometry(.035,.22,.035),bone);seam.position.set(side*(.27+rib*.09),.88,-.43);seam.rotation.z=side*.24;g.add(seam)}
+ const barb=new THREE.Mesh(new THREE.ConeGeometry(.095,.48,7),bone);barb.position.set(side*.47,1.96,.08);barb.rotation.z=side*.58;g.add(barb);
+}
+const dorsalCore=new THREE.Mesh(new THREE.SphereGeometry(.19,12,10),enemyGlow);dorsalCore.position.set(0,1.52,.37);dorsalCore.scale.set(1,.7,.65);g.add(dorsalCore);
+for(let k=0;k<3;k++){const tendon=new THREE.Mesh(new THREE.CylinderGeometry(.025,.055,.62,7),chitin);tendon.position.set((k-1)*.16,1.88,.31);tendon.rotation.x=-.42;g.add(tendon)}
 scene.add(g);enemies.push({g,hp:type==='brute'?9:type==='runner'?3:type==='stalker'?5:4,speed:type==='runner'?2.55:type==='brute'?.78:type==='stalker'?1.65:1.05,hit:0,legs,phase:Math.random()*6.28,torso,head,arms,type,hitReact:0,hitDir:new THREE.Vector3(),attack:1+Math.random()*1.4,lunge:0})}
 for(let i=0;i<6;i++)spawnEnemy();
 // ECLIPSE DIVISION: three fully procedural marine companions with armor, helmets, packs and rifles.
