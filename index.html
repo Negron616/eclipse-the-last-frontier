@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="3.2.0"><title>ECLIPSE 3.2.0 — Vesper Realism</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="3.3.0"><title>ECLIPSE 3.3.0 — Vesper Realism</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -63,7 +63,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 </head>
 <body>
 <div id="hud">
-<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 3.2.0 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
+<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 3.3.0 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
 <div id="objective" class="panel"><b>VESPER OUTPOST</b><br><span class="small">ESCUADRÓN ECLIPSE · Sobrevive junto a tu unidad.</span></div>
 <div id="message"></div><div id="missionToast" class="panel" style="display:none;position:absolute;left:50%;top:54%;transform:translateX(-50%);text-align:center;z-index:3"></div><div id="bossHud" class="panel"><b id="bossTitle">ABOMINATION</b><div class="bar"><div class="fill" id="bossBar"></div></div><span id="bossPhase">AMENAZA MAYOR</span></div><div id="miniWrap" class="panel"><canvas id="mini" width="120" height="120"></canvas><div class="small">MAPA VESPER</div></div><div id="stick"><div id="nub"></div></div>
 <div id="bottom"><div class="panel health">INTEGRIDAD <b id="hp">100</b>%<div class="bar"><div class="fill" id="hpbar"></div></div><div class="small" id="weapon">RIFLE MK.1 · 30/30</div><div class="small" id="levelInfo">NIVEL 1 · XP 0/150</div></div><div class="controls"><button id="ability">PODER</button><button id="dodge">ESQUIVA</button><button id="special">ESPECIAL</button><button id="melee">HOJA</button><button id="reload">RECARGA</button><button id="fire">FUEGO</button></div></div>
@@ -75,7 +75,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 <div class="actions"><button id="equipBlade">EQUIPAR HOJA</button><button id="upgrade">MEJORAR RIFLE · 50 CR / 2 NÚC</button></div>
 <div class="actions"><button id="craftArmor">ARMADURA · 80 CR / 2 NÚC</button><button id="craftMed">FABRICAR BOTIQUÍN · 35 CR</button></div><div class="actions"><button id="useMed">USAR BOTIQUÍN · +45 HP</button><button id="saveGame">GUARDAR PARTIDA</button></div><div class="actions"><button id="closeBag2">VOLVER</button></div>
 <p class="dim">Mejorar consume créditos y núcleos. El botín se recupera al derrotar enemigos.</p></div></div>
-<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 3.2.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.</p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
+<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 3.3.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.</p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
 <script>
 window.__eclipseModuleReady=false;
 window.addEventListener('error',function(e){
@@ -173,7 +173,7 @@ const skyDome=new THREE.Mesh(new THREE.SphereGeometry(145,32,20),new THREE.MeshB
 scene.add(skyDome);
 const eclipseGlow=new THREE.PointLight(0x8c3545,65,95);eclipseGlow.position.set(18,25,-48);scene.add(eclipseGlow);
 
-const key=new THREE.DirectionalLight(0xffd6c2,3.1);key.position.set(-8,15,7);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?1024:2048,isMobileVisual?1024:2048);key.shadow.camera.left=-38;key.shadow.camera.right=38;key.shadow.camera.top=38;key.shadow.camera.bottom=-38;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?3:5;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
+const key=new THREE.DirectionalLight(0xffdfbd,3.5);key.position.set(-28,7,24);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?1024:2048,isMobileVisual?1024:2048);key.shadow.camera.left=-38;key.shadow.camera.right=38;key.shadow.camera.top=38;key.shadow.camera.bottom=-38;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?3:5;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
 const redLight=new THREE.PointLight(0xb53c48,35,28);redLight.position.set(10,5,-14);scene.add(redLight);
 // Procedural Vesper ground: layered mineral/moss texture, wet clear-coat and subtle terrain relief.
 // VESPER CINEMATIC SURFACE SET: high-resolution albedo, roughness and micro-normal style bump maps.
@@ -316,6 +316,12 @@ for(let i=0;i<(isMobileVisual?9:16);i++){
 const buildingMat=mat(0x26343b,.65,.48),windowMat=new THREE.MeshStandardMaterial({color:0x77c6d2,emissive:0x245d68,emissiveIntensity:1.2});
 function makeOutpost(x,z,w,h,d){const b=new THREE.Group();b.position.set(x,0,z);box(b,w,h,d,buildingMat,0,h/2,0);box(b,w*.7,.16,d*1.04,mat(0x63737a,.75,.35),0,h+.08,0);for(let k=-1;k<=1;k++)box(b,.55,.5,.08,windowMat,k*w*.25,h*.68,-d/2-.05);box(b,w*.35,.65,.12,mat(0x121b20,.4,.6),0,.33,-d/2-.08);scene.add(b)}
 makeOutpost(-24,-30,9,5,7);makeOutpost(34,-42,12,7,9);makeOutpost(-48,25,8,4,8);
+// Destructible relay tower: modular rigid chunks are released on a charged Eclipse impact.
+const destructibleTower=new THREE.Group();destructibleTower.position.set(23,0,-28);scene.add(destructibleTower);
+const towerMat=new THREE.MeshPhysicalMaterial({map:alloyAlbedo,roughnessMap:alloyRough,bumpMap:alloyRough,bumpScale:.04,color:0x859498,metalness:.76,roughness:.42,envMapIntensity:1.2});
+for(let i=0;i<7;i++){const chunk=new THREE.Mesh(new THREE.BoxGeometry(1.25,1.15,1.1),towerMat);chunk.position.set((i%2)*1.25-.62,.58+i*1.15,0);chunk.castShadow=true;chunk.receiveShadow=true;destructibleTower.add(chunk);}
+let towerBroken=false;
+
 // Version 1.0 landmarks: crashed survey craft, spore grove and underground relay entrance.
 function makeLandmark(x,z,kind){
  const g=new THREE.Group();g.position.set(x,0,z);
@@ -431,7 +437,7 @@ muzzleFlash.position.set(0,-.12,-1.25);muzzleFlash.visible=false;rightArm.add(mu
 box(rightArm,.12,.12,.25,trim,0,-.12,-1.2);
 const blade=new THREE.Group();rightArm.add(blade);blade.position.set(0,-.38,-.08);const bladeMesh=box(blade,.09,.08,1.15,mat(0x8fd4df,.8,.2),0,0,-.48);bladeMesh.material.emissive=new THREE.Color(0x176879);bladeMesh.material.emissiveIntensity=.8;
 let animClock=0,attackAnim=0,shotAnim=0,breathClock=0,hitFlash=0,aimBlend=0,reloadElapsed=0,reloadDuration=0;
-const enemies=[];const acidShots=[];const lootDrops=[];let dodgeTime=0,dodgeCooldown=0,specialCooldown=0,bossSpawned=false;const enemyMat=mat(0x263f3b,.32,.72),enemyDark=mat(0x111c20,.45,.5),enemyGlow=new THREE.MeshStandardMaterial({color:0xf05b51,emissive:0xa51e26,emissiveIntensity:2.1});
+const enemies=[];const acidShots=[];const lootDrops=[];let hitStopFrames=0,chargeFrames=0,chargeActive=false;const impactDebris=[];let dodgeTime=0,dodgeCooldown=0,specialCooldown=0,bossSpawned=false;const enemyMat=mat(0x263f3b,.32,.72),enemyDark=mat(0x111c20,.45,.5),enemyGlow=new THREE.MeshStandardMaterial({color:0xf05b51,emissive:0xa51e26,emissiveIntensity:2.1});
 function spawnEnemy(){let a=Math.random()*Math.PI*2,r=12+Math.random()*13,g=new THREE.Group();g.position.set(Math.cos(a)*r,0,Math.sin(a)*r);const roll=Math.random();const type=roll<.30?'runner':roll<.55?'spitter':roll<.78?'brute':'stalker';
 let scale=type==='brute'?1.35:type==='runner'?.82:type==='stalker'?1.08:1;g.scale.setScalar(scale);
 let torso=sphere(g,.68,enemyMat,0,.82,0);torso.scale.set(type==='brute'?1.35:1.15,1.0,.82);let chest=sphere(g,.42,enemyDark,0,.83,-.32);chest.scale.set(1,.8,.45);let head=sphere(g,.38,enemyMat,0,1.52,-.08);head.scale.set(1.05,.8,1.12);
@@ -539,7 +545,18 @@ function dropLoot(pos,cr,core){const g=new THREE.Group();g.position.copy(pos);co
 function killEnemy(e){const at=e.g.position.clone();scene.remove(e.g);let ix=enemies.indexOf(e);if(ix>=0)enemies.splice(ix,1);if(lockedEnemy===e)setLock(null);kills++;xp+=e.type==='boss'?250:25;if(xp>=level*150){xp-=level*150;level++;maxHp+=5;hp=Math.min(maxHp,hp+15);say('NIVEL '+level+' ALCANZADO');saveGame(false)} $('kills').textContent=kills;let cr=10+Math.floor(Math.random()*16),core=Math.random()<.42?1:0;dropLoot(at,cr,core);say('BOTÍN EN EL SUELO · RECÓGELO');if(e.type==='boss'){$('bossHud').style.display='none';dropLoot(at,180,3);missionStage=3;say('ABOMINATION ELIMINADO · VESPER ASEGURADO');missionUpdate();saveGame(false)}if(!bossSpawned&&kills>=8&&missionStage>=2){spawnBoss();bossSpawned=true}if(enemies.length<7&&!bossSpawned)spawnEnemy()}
 function spawnBoss(){let g=new THREE.Group();g.position.set(player.position.x+10,0,player.position.z-12);const shell=mat(0x302b38,.8,.28),red=new THREE.MeshStandardMaterial({color:0xff394d,emissive:0x9c1029,emissiveIntensity:2.3});const body=sphere(g,1.35,shell,0,1.65,0);body.scale.set(1.15,1.15,.9);sphere(g,.72,shell,0,3.05,-.05);sphere(g,.34,red,0,3.08,-.72);for(let x of [-1,1]){let arm=box(g,.58,1.7,.62,shell,x*1.5,1.65,0);arm.rotation.z=x*.18;let claw=sphere(g,.48,red,x*1.65,.65,-.12);let horn=box(g,.22,1.15,.22,shell,x*.55,3.85,.05);horn.rotation.z=x*.38}for(let x of [-.65,.65]){box(g,.55,1.2,.6,shell,x,.55,0)}for(let i=0;i<5;i++){let spike=box(g,.2,.7,.2,shell,(i-2)*.35,2.55,.65);spike.rotation.x=-.5}scene.add(g);enemies.push({g,hp:180,maxHp:180,speed:1.05,hit:0,legs:[],phase:0,torso:body,head:null,type:'boss',attack:1.5,lunge:0});$('bossHud').style.display='block';$('bossBar').style.width='100%';$('bossPhase').textContent='FASE I · CAZA';say('ALERTA · JEFE GIGANTE DETECTADO')}
 function dodge(){if(!playing||dodgeCooldown>0)return;dodgeTime=.34;dodgeCooldown=1.25;const dir=new THREE.Vector3(move.x,0,move.y);if(dir.length()<.1)dir.set(0,0,1);dir.normalize();dir.applyAxisAngle(new THREE.Vector3(0,1,0),player.rotation.y);player.position.addScaledVector(dir,2.6);player.rotation.y=Math.atan2(-dir.x,-dir.z);say('ESQUIVA');}
-function special(){if(!playing||specialCooldown>0)return;specialCooldown=10;attackAnim=.75;const pulse=new THREE.Mesh(new THREE.TorusGeometry(1.2,.12,10,48),new THREE.MeshBasicMaterial({color:0x74eaff,transparent:true,opacity:.95}));pulse.rotation.x=Math.PI/2;pulse.position.copy(player.position);pulse.position.y=.25;scene.add(pulse);let t=0;const grow=()=>{t+=.08;pulse.scale.setScalar(1+t*2.8);pulse.material.opacity=Math.max(0,1-t);if(t<1)setTimeout(grow,35);else scene.remove(pulse)};grow();for(const e of [...enemies])if(e.g.position.distanceTo(player.position)<6){e.hp-=e.type==='boss'?7:5;if(e.hp<=0)killEnemy(e)}say('ECLIPSE BURST');}
+function special(){if(!playing||specialCooldown>0||chargeActive)return;chargeActive=true;chargeFrames=40;attackAnim=.55;say('CARGANDO ECLIPSE · 40 FRAMES');}
+function releaseEclipse(){
+ chargeActive=false;specialCooldown=10;attackAnim=.75;hitStopFrames=10;
+ const pulse=new THREE.Mesh(new THREE.TorusGeometry(1.2,.12,10,48),new THREE.MeshBasicMaterial({color:0x9cefff,transparent:true,opacity:.95}));
+ pulse.rotation.x=Math.PI/2;pulse.position.copy(player.position);pulse.position.y=.25;scene.add(pulse);
+ let t=0;const grow=()=>{t+=.08;pulse.scale.setScalar(1+t*3.2);pulse.material.opacity=Math.max(0,1-t);if(t<1)setTimeout(grow,35);else scene.remove(pulse)};grow();
+ const origin=player.position.clone();
+ for(const e of [...enemies]){const away=e.g.position.clone().sub(origin);away.y=0;const dist=away.length();if(dist<10){away.normalize();e.hp-=e.type==='boss'?18:34;e.hitReact=1;e.hitDir.copy(away);e.g.position.addScaledVector(away,Math.max(1,7-dist*.35));e.g.position.y=0;if(e.hp<=0)killEnemy(e);}}
+ if(!towerBroken&&origin.distanceTo(destructibleTower.position)<34){towerBroken=true;for(const chunk of [...destructibleTower.children]){destructibleTower.remove(chunk);scene.add(chunk);chunk.position.add(destructibleTower.position);impactDebris.push({mesh:chunk,vel:new THREE.Vector3((Math.random()-.5)*8,3+Math.random()*6,(Math.random()-.5)*8),spin:new THREE.Vector3(Math.random()*5,Math.random()*5,Math.random()*5),life:3.5});}}
+ say('ECLIPSE BURST · ONDA DE CHOQUE');
+}
+
 function shoot(){
  if(!playing||fireCooldown>0||reloadTime>0||equipped==='blade')return;
  const shotgun=equipped==='shotgun';
@@ -580,7 +597,11 @@ function closeBag(){$('inventory').style.display='none';playing=true;last=perfor
 $('inventory').addEventListener('pointerdown',e=>{if(e.target===$('inventory'))closeBag()});$('inventory').querySelector('.modal').addEventListener('pointerdown',e=>e.stopPropagation());
 function craft(){if(credits<50||cores<2){say('REQUIERE 50 CRÉDITOS + 2 NÚCLEOS');return}credits-=50;cores-=2;weaponLevel++;damage+=.35;maxAmmo+=5;ammo=maxAmmo;gun.scale.z=1+weaponLevel*.12;gun.material.emissive=new THREE.Color(0x143d49);gun.material.emissiveIntensity=.25*weaponLevel;$('resources').textContent=credits+' CR · '+cores+' NÚC';say('RIFLE MEJORADO · MK.'+weaponLevel);refreshInventory();saveGame(false)}
 
-function update(dt){visualClock.time+=dt;for(const mixer of eclipseModelMixers)mixer.update(dt);for(const m of rippleMats)m.uniforms.uTime.value=visualClock.time;for(const h of heatHaze)h.material.uniforms.uTime.value=visualClock.time;
+function update(dt){visualClock.time+=dt;
+ if(chargeActive&&playing){chargeFrames--;if(chargeFrames<=0)releaseEclipse();}
+ if(hitStopFrames>0){hitStopFrames--;return;}
+ for(let i=impactDebris.length-1;i>=0;i--){const d=impactDebris[i];d.life-=dt;d.vel.y-=12*dt;d.mesh.position.addScaledVector(d.vel,dt);d.mesh.rotation.x+=d.spin.x*dt;d.mesh.rotation.y+=d.spin.y*dt;if(d.mesh.position.y<.18){d.mesh.position.y=.18;d.vel.y*=-.28;d.vel.x*=.72;d.vel.z*=.72;}if(d.life<=0){scene.remove(d.mesh);impactDebris.splice(i,1);}}
+for(const mixer of eclipseModelMixers)mixer.update(dt);for(const m of rippleMats)m.uniforms.uTime.value=visualClock.time;for(const h of heatHaze)h.material.uniforms.uTime.value=visualClock.time;
  // Instanced canopy has no per-tree Group; keep the foliage stable to avoid invalid references.
  grassGroup.rotation.z=Math.sin(visualClock.time*.42)*.006;
  redLight.intensity=31+Math.sin(visualClock.time*2.1)*3.5;eclipseGlow.intensity=61+Math.sin(visualClock.time*.35)*5;
