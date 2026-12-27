@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="2.2.0"><title>ECLIPSE 2.2.0 — Vesper Realism</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="2.3.0"><title>ECLIPSE 2.3.0 — Vesper Realism</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -63,7 +63,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 </head>
 <body>
 <div id="hud">
-<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 2.2.0 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
+<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 2.3.0 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
 <div id="objective" class="panel"><b>VESPER OUTPOST</b><br><span class="small">ESCUADRÓN ECLIPSE · Sobrevive junto a tu unidad.</span></div>
 <div id="message"></div><div id="missionToast" class="panel" style="display:none;position:absolute;left:50%;top:54%;transform:translateX(-50%);text-align:center;z-index:3"></div><div id="bossHud" class="panel"><b id="bossTitle">ABOMINATION</b><div class="bar"><div class="fill" id="bossBar"></div></div><span id="bossPhase">AMENAZA MAYOR</span></div><div id="miniWrap" class="panel"><canvas id="mini" width="120" height="120"></canvas><div class="small">MAPA VESPER</div></div><div id="stick"><div id="nub"></div></div>
 <div id="bottom"><div class="panel health">INTEGRIDAD <b id="hp">100</b>%<div class="bar"><div class="fill" id="hpbar"></div></div><div class="small" id="weapon">RIFLE MK.1 · 30/30</div><div class="small" id="levelInfo">NIVEL 1 · XP 0/150</div></div><div class="controls"><button id="ability">PODER</button><button id="dodge">ESQUIVA</button><button id="special">ESPECIAL</button><button id="melee">HOJA</button><button id="reload">RECARGA</button><button id="fire">FUEGO</button></div></div>
@@ -75,7 +75,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 <div class="actions"><button id="equipBlade">EQUIPAR HOJA</button><button id="upgrade">MEJORAR RIFLE · 50 CR / 2 NÚC</button></div>
 <div class="actions"><button id="craftArmor">ARMADURA · 80 CR / 2 NÚC</button><button id="craftMed">FABRICAR BOTIQUÍN · 35 CR</button></div><div class="actions"><button id="useMed">USAR BOTIQUÍN · +45 HP</button><button id="saveGame">GUARDAR PARTIDA</button></div><div class="actions"><button id="closeBag2">VOLVER</button></div>
 <p class="dim">Mejorar consume créditos y núcleos. El botín se recupera al derrotar enemigos.</p></div></div>
-<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 2.2.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.</p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
+<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 2.3.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.</p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
 <script>
 window.__eclipseModuleReady=false;
 window.addEventListener('error',function(e){
@@ -124,6 +124,11 @@ try {
  }
 }
 window.__eclipseModuleReady=true;
+// Optional CC0 glTF pipeline. The existing procedural meshes remain as offline/network fallback.
+const ECLIPSE_ASSET_BASE='https://cdn.jsdelivr.net/gh/Touhid-HZ/shooter-asset-library@main/';
+const eclipseLoaderPromise=import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js').then(m=>new m.GLTFLoader()).catch(err=>{console.warn('GLTF loader unavailable; using procedural fallback.',err);return null;});
+const eclipseModelMixers=[];
+
 window.addEventListener('error', event => {
  const overlay=document.getElementById('overlay');
  if(overlay && overlay.style.display!=='none'){
@@ -186,6 +191,8 @@ for(let i=0;i<ruinCount;i++){
  scene.add(ruin);
  if(i%3===0){const beam=new THREE.Mesh(new THREE.BoxGeometry(5.5,.32,.42),ruinMetal);beam.position.set(x+2.2,h*.72,z);beam.rotation.y=ruin.rotation.y+.28;beam.rotation.z=(Math.random()-.5)*.18;beam.castShadow=true;scene.add(beam)}
 }
+// CC0 Kenney modular station parts create an authored abandoned research installation.
+(async()=>{const loader=await eclipseLoaderPromise;if(!loader)return;const urls=['assets/sci-fi/k-modular-space-corridor-wide.glb','assets/sci-fi/k-modular-space-room-large.glb','assets/sci-fi/k-space-station-wall-door.glb'];const spots=[[-8,0,-17],[0,0,-21],[8,0,-17]];for(let i=0;i<urls.length;i++){try{const part=(await loader.loadAsync(ECLIPSE_ASSET_BASE+urls[i])).scene;part.position.set(...spots[i]);part.rotation.y=i===1?Math.PI:0;part.scale.setScalar(i===1?1.8:1.35);part.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});scene.add(part);}catch(e){console.warn('Outpost asset unavailable',urls[i],e);}}})();
 // VESPER OPEN WORLD: broad terrain dressing, alien growth, wreckage and navigable landmarks.
 // Se conserva groundMat procedural definido arriba para el terreno.
 for(let i=0;i<115;i++){const a=Math.random()*Math.PI*2,r=9+Math.random()*75,x=Math.cos(a)*r,z=Math.sin(a)*r;const rockMat=new THREE.MeshPhysicalMaterial({color:[0x303a3b,0x41433e,0x202d32,0x4b5148][i%4],roughness:.88+Math.random()*.1,metalness:.015,bumpMap:bumpTex,bumpScale:.035});const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.45+Math.random()*1.5,1),rockMat);rock.position.set(x,.25,z);rock.scale.set(.8+Math.random()*.8,.45+Math.random()*.8,.8+Math.random()*.8);rock.rotation.set(Math.random(),Math.random()*6,Math.random());rock.castShadow=true;rock.receiveShadow=true;scene.add(rock)}
@@ -241,6 +248,9 @@ trunkInstances.instanceMatrix.needsUpdate=true;branchInstances.instanceMatrix.ne
 if(trunkInstances.instanceColor)trunkInstances.instanceColor.needsUpdate=true;
 if(canopyInstances.instanceColor)canopyInstances.instanceColor.needsUpdate=true;
 scene.add(trunkInstances,branchInstances,canopyInstances);
+// Authored CC0 tree meshes provide silhouettes beyond the procedural canopy.
+(async()=>{const loader=await eclipseLoaderPromise;if(!loader)return;const templates=[];for(const url of ['assets/nature/k-nature-tree-pinetalla-detailed.glb','assets/nature/k-nature-tree-oak.glb']){try{templates.push((await loader.loadAsync(ECLIPSE_ASSET_BASE+url)).scene);}catch(e){console.warn('Tree asset unavailable',url,e);}}if(!templates.length)return;const count=isMobileVisual?8:16;for(let i=0;i<count;i++){const source=templates[i%templates.length].clone(true),a=i*2.399,r=19+(i%5)*9;source.position.set(Math.cos(a)*r,0,Math.sin(a)*r);source.rotation.y=i*1.73;source.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(source),h=b.getSize(new THREE.Vector3()).y;if(h>0)source.scale.setScalar((5.4+(i%3)*.7)/h);source.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});scene.add(source);}})();
+
 // Low-lying moisture haze: soft textured sheets, not opaque fog walls.
 const mistCanvas=document.createElement('canvas');mistCanvas.width=mistCanvas.height=128;
 const mistCtx=mistCanvas.getContext('2d'),mistGrad=mistCtx.createRadialGradient(64,64,5,64,64,62);
@@ -306,6 +316,26 @@ const sun=new THREE.Mesh(new THREE.SphereGeometry(3,24,16),new THREE.MeshBasicMa
 
 
 const player=new THREE.Group();scene.add(player);
+async function eclipseAttachModel(target,url,targetHeight,faceYaw=Math.PI){
+ try{
+  const loader=await eclipseLoaderPromise;if(!loader)return false;
+  const gltf=await loader.loadAsync(ECLIPSE_ASSET_BASE+url),model=gltf.scene;
+  model.updateMatrixWorld(true);
+  const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3());
+  if(!Number.isFinite(size.y)||size.y<.05)return false;
+  const scale=targetHeight/size.y;model.scale.setScalar(scale);model.position.y=-bounds.min.y*scale;model.rotation.y=faceYaw;
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){if('envMapIntensity'in m)m.envMapIntensity=1.1;if(m.roughness!==undefined)m.roughness=Math.max(.3,m.roughness);}}}});
+  target.add(model);
+  if(gltf.animations&&gltf.animations.length){const mixer=new THREE.AnimationMixer(model);mixer.clipAction(gltf.animations[0]).play();eclipseModelMixers.push(mixer);}
+  return true;
+ }catch(err){console.warn('ECLIPSE model failed:',url,err);return false;}
+}
+async function eclipseReplaceFallback(target,url,height,faceYaw=Math.PI){
+ const ok=await eclipseAttachModel(target,url,height,faceYaw);
+ if(ok){const model=target.children[target.children.length-1];for(const child of target.children)if(child!==model)child.visible=false;}
+ return ok;
+}
+
 const armor=mat(0x263b49,.78,.31),dark=mat(0x101820,.5,.5),trim=mat(0xa83e49,.72,.28),visor= new THREE.MeshStandardMaterial({color:0xe35a61,emissive:0x7e1823,emissiveIntensity:1.8,metalness:.5});
 box(player,.9,1.15,.48,armor,0,1.65,0);box(player,.68,.45,.5,dark,0,2.38,0);box(player,.52,.19,.53,visor,0,2.43,-.27);
 for(let s of [-1,1]){box(player,.35,.52,.42,armor,s*.62,2.05,0);box(player,.25,.75,.3,dark,s*.25,.62,0);box(player,.34,.25,.42,armor,s*.25,.18,0);box(player,.16,.4,.2,trim,s*.58,1.62,0)}
@@ -320,6 +350,8 @@ for(const side of [-1,1]){const guard=box(player,.18,.62,.42,edge,side*.48,.72,.
 const chestCore=sphere(player,.13,glowBlue,0,1.72,-.48);armorUpgradeParts.push(chestCore);
 const helmetRing=new THREE.Mesh(new THREE.TorusGeometry(.31,.045,8,24),edge);helmetRing.position.set(0,2.42,-.02);player.add(helmetRing);box(player,.3,.08,.08,glowBlue,0,2.55,-.28);
 // Armor realism pass: layered segmented plates, fasteners, utility modules and rifle optics.
+// CC0 Quaternius soldier model replaces the block-built hero when loaded.
+eclipseReplaceFallback(player,'assets/characters/q-toonshooter-character-soldier.glb',2.55,Math.PI);
 const armorSeam=new THREE.MeshStandardMaterial({color:0x111b22,metalness:.72,roughness:.42});
 const warmMetal=new THREE.MeshPhysicalMaterial({color:0x77858a,metalness:.86,roughness:.28,clearcoat:.45});
 for(const side of [-1,1]){
@@ -373,7 +405,7 @@ for(const side of [-1,1]){
 }
 const dorsalCore=new THREE.Mesh(new THREE.SphereGeometry(.19,12,10),enemyGlow);dorsalCore.position.set(0,1.52,.37);dorsalCore.scale.set(1,.7,.65);g.add(dorsalCore);
 for(let k=0;k<3;k++){const tendon=new THREE.Mesh(new THREE.CylinderGeometry(.025,.055,.62,7),chitin);tendon.position.set((k-1)*.16,1.88,.31);tendon.rotation.x=-.42;g.add(tendon)}
-scene.add(g);enemies.push({g,hp:type==='brute'?9:type==='runner'?3:type==='stalker'?5:4,speed:type==='runner'?2.55:type==='brute'?.78:type==='stalker'?1.65:1.05,hit:0,legs,phase:Math.random()*6.28,torso,head,arms,type,hitReact:0,hitDir:new THREE.Vector3(),attack:1+Math.random()*1.4,lunge:0})}
+scene.add(g);eclipseReplaceFallback(g,'assets/enemies/q-toonshooter-b-alien.glb',2.15,Math.PI).then(ok=>{if(ok)g.scale.setScalar(scale);});enemies.push({g,hp:type==='brute'?9:type==='runner'?3:type==='stalker'?5:4,speed:type==='runner'?2.55:type==='brute'?.78:type==='stalker'?1.65:1.05,hit:0,legs,phase:Math.random()*6.28,torso,head,arms,type,hitReact:0,hitDir:new THREE.Vector3(),attack:1+Math.random()*1.4,lunge:0})}
 for(let i=0;i<6;i++)spawnEnemy();
 // ECLIPSE DIVISION: three fully procedural marine companions with armor, helmets, packs and rifles.
 const squad=[];
@@ -495,7 +527,7 @@ function closeBag(){$('inventory').style.display='none';playing=true;last=perfor
 $('inventory').addEventListener('pointerdown',e=>{if(e.target===$('inventory'))closeBag()});$('inventory').querySelector('.modal').addEventListener('pointerdown',e=>e.stopPropagation());
 function craft(){if(credits<50||cores<2){say('REQUIERE 50 CRÉDITOS + 2 NÚCLEOS');return}credits-=50;cores-=2;weaponLevel++;damage+=.35;maxAmmo+=5;ammo=maxAmmo;gun.scale.z=1+weaponLevel*.12;gun.material.emissive=new THREE.Color(0x143d49);gun.material.emissiveIntensity=.25*weaponLevel;$('resources').textContent=credits+' CR · '+cores+' NÚC';say('RIFLE MEJORADO · MK.'+weaponLevel);refreshInventory();saveGame(false)}
 
-function update(dt){visualClock.time+=dt;for(const m of rippleMats)m.uniforms.uTime.value=visualClock.time;for(const h of heatHaze)h.material.uniforms.uTime.value=visualClock.time;
+function update(dt){visualClock.time+=dt;for(const mixer of eclipseModelMixers)mixer.update(dt);for(const m of rippleMats)m.uniforms.uTime.value=visualClock.time;for(const h of heatHaze)h.material.uniforms.uTime.value=visualClock.time;
  // Instanced canopy has no per-tree Group; keep the foliage stable to avoid invalid references.
  grassGroup.rotation.z=Math.sin(visualClock.time*.42)*.006;
  redLight.intensity=31+Math.sin(visualClock.time*2.1)*3.5;eclipseGlow.intensity=61+Math.sin(visualClock.time*.35)*5;
