@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="1.9.0"><title>ECLIPSE 1.9.0 — Vesper Realism</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="2.0.0"><title>ECLIPSE 2.0.0 — Vesper Realism</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -256,6 +256,21 @@ const armorUpgradeParts=[];
 for(const side of [-1,1]){const guard=box(player,.18,.62,.42,edge,side*.48,.72,.02);armorUpgradeParts.push(guard);const shin=box(player,.32,.12,.38,plate,side*.25,.42,-.02);armorUpgradeParts.push(shin)}
 const chestCore=sphere(player,.13,glowBlue,0,1.72,-.48);armorUpgradeParts.push(chestCore);
 const helmetRing=new THREE.Mesh(new THREE.TorusGeometry(.31,.045,8,24),edge);helmetRing.position.set(0,2.42,-.02);player.add(helmetRing);box(player,.3,.08,.08,glowBlue,0,2.55,-.28);
+// Armor realism pass: layered segmented plates, fasteners, utility modules and rifle optics.
+const armorSeam=new THREE.MeshStandardMaterial({color:0x111b22,metalness:.72,roughness:.42});
+const warmMetal=new THREE.MeshPhysicalMaterial({color:0x77858a,metalness:.86,roughness:.28,clearcoat:.45});
+for(const side of [-1,1]){
+ const thighPlate=box(player,.3,.32,.12,plate,side*.25,.88,-.2);thighPlate.rotation.z=side*.08;
+ const knee=box(player,.3,.2,.12,edge,side*.25,.49,-.23);knee.rotation.z=side*.05;
+ box(player,.1,.42,.08,armorSeam,side*.49,1.22,-.22);
+ for(let k=0;k<3;k++){const bolt=sphere(player,.025,warmMetal,side*(.73+k*.035),2.22-k*.07,-.105);bolt.scale.set(1,.8,.6)}
+ const pouch=box(player,.2,.23,.17,dark,side*.48,1.32,-.24);pouch.rotation.z=side*.12;
+ const vent=box(player,.28,.045,.035,armorSeam,side*.27,1.77,.51);vent.rotation.z=side*.1;
+}
+for(let k=0;k<4;k++){const rib=box(player,.34,.035,.045,warmMetal,0,1.79+k*.075,.505);rib.rotation.z=(k-1.5)*.025}
+const opticBase=box(rightArm,.2,.12,.25,plate,0,-.01,-.65);
+const opticGlass=sphere(rightArm,.065,glowBlue,0,.055,-.73);opticGlass.scale.set(1,.7,1.25);
+const barrelSleeve=box(rightArm,.12,.13,.24,warmMetal,0,-.12,-1.04);
 // Animated articulated limbs (procedural rig)
 function limb(parent, x,y,z, length, width, material, isArm=false){const pivot=new THREE.Group();pivot.position.set(x,y,z);parent.add(pivot);const mesh=box(pivot,width,length,width,material,0,-length*.48,0);return pivot}
 const leftLeg=limb(player,-.25,1.12,0,.88,.28,dark),rightLeg=limb(player,.25,1.12,0,.88,.28,dark);
@@ -292,6 +307,15 @@ function makeMarine(index){
  box(g,.72,.88,.4,armorM,0,1.35,0);box(g,.5,.38,.42,darkM,0,2.0,0);box(g,.42,.12,.45,visorM,0,2.05,-.23);
  for(const side of [-1,1]){const sh=sphere(g,.27,armorM,side*.48,1.88,0);sh.scale.set(1.25,.75,1);box(g,.25,.65,.25,darkM,side*.22,.55,0);box(g,.32,.22,.34,armorM,side*.22,.16,0);box(g,.13,.35,.15,redM,side*.52,1.34,0)}
  box(g,.42,.58,.27,darkM,0,1.36,.3);box(g,.5,.16,.28,armorM,0,1.68,.3);for(let k=0;k<3;k++)box(g,.24,.04,.04,visorM,0,1.42+k*.1,.45);
+ // Squad armor kit: shoulder rims, chest plates, knee guards and illuminated pack vents.
+ const marineEdge=new THREE.MeshPhysicalMaterial({color:0x85969b,metalness:.78,roughness:.3,clearcoat:.35});
+ for(const side of [-1,1]){
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.245,.035,6,16),marineEdge);rim.scale.set(1.15,.72,1);rim.position.set(side*.48,1.89,0);g.add(rim);
+  box(g,.27,.19,.09,marineEdge,side*.22,.43,-.17);
+  box(g,.16,.24,.13,darkM,side*.4,1.26,-.22);
+ }
+ for(let k=0;k<3;k++)box(g,.3,.035,.035,visorM,0,1.48+k*.09,.455);
+ const scope=sphere(g,.065,visorM,.12,1.92,-.34);scope.scale.set(1,.7,1.6);
  const armL=new THREE.Group();armL.position.set(-.47,1.75,0);g.add(armL);
  const upperL=box(armL,.25,.43,.27,armorM,0,-.19,0);const foreL=new THREE.Group();foreL.position.set(0,-.39,-.01);armL.add(foreL);box(foreL,.22,.38,.24,darkM,0,-.17,0);
  const armR=new THREE.Group();armR.position.set(.47,1.75,0);g.add(armR);
