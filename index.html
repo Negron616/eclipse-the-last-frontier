@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="2.0.0"><title>ECLIPSE 2.0.0 — Vesper Realism</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="2.0.1"><title>ECLIPSE 2.0.1 — Vesper Realism</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -268,15 +268,16 @@ for(const side of [-1,1]){
  const vent=box(player,.28,.045,.035,armorSeam,side*.27,1.77,.51);vent.rotation.z=side*.1;
 }
 for(let k=0;k<4;k++){const rib=box(player,.34,.035,.045,warmMetal,0,1.79+k*.075,.505);rib.rotation.z=(k-1.5)*.025}
-const opticBase=box(rightArm,.2,.12,.25,plate,0,-.01,-.65);
-const opticGlass=sphere(rightArm,.065,glowBlue,0,.055,-.73);opticGlass.scale.set(1,.7,1.25);
-const barrelSleeve=box(rightArm,.12,.13,.24,warmMetal,0,-.12,-1.04);
+// Rifle optics are attached after the articulated weapon arm is created.
 // Animated articulated limbs (procedural rig)
 function limb(parent, x,y,z, length, width, material, isArm=false){const pivot=new THREE.Group();pivot.position.set(x,y,z);parent.add(pivot);const mesh=box(pivot,width,length,width,material,0,-length*.48,0);return pivot}
 const leftLeg=limb(player,-.25,1.12,0,.88,.28,dark),rightLeg=limb(player,.25,1.12,0,.88,.28,dark);
 const leftArm=limb(player,-.62,2.12,0,.72,.25,armor,true),rightArm=limb(player,.62,2.12,0,.72,.25,armor,true);
 const gun=box(rightArm,.16,.16,.9,mat(0x151c22,.75,.3),0,-.12,-.72);
 const magazine=box(rightArm,.12,.24,.16,mat(0x252e35,.65,.4),0,-.31,-.66);
+const opticBase=box(rightArm,.2,.12,.25,plate,0,-.01,-.65);
+const opticGlass=sphere(rightArm,.065,glowBlue,0,.055,-.73);opticGlass.scale.set(1,.7,1.25);
+const barrelSleeve=box(rightArm,.12,.13,.24,warmMetal,0,-.12,-1.04);
 const muzzleFlash=new THREE.Mesh(new THREE.SphereGeometry(.12,8,8),new THREE.MeshBasicMaterial({color:0xffd28a}));
 muzzleFlash.position.set(0,-.12,-1.25);muzzleFlash.visible=false;rightArm.add(muzzleFlash);
 box(rightArm,.12,.12,.25,trim,0,-.12,-1.2);
