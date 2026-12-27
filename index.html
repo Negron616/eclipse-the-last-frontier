@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="3.7.0"><title>ECLIPSE 3.7.0 — Cinematic Lighting</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="3.8.0"><title>ECLIPSE 3.8.0 — Combat Animation</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -394,6 +394,7 @@ const sun=new THREE.Mesh(new THREE.SphereGeometry(3,24,16),new THREE.MeshBasicMa
 
 
 const player=new THREE.Group();scene.add(player);
+let weaponKick=0,weaponKickSide=0,cameraKick=0;const ejectedCasings=[];
 async function eclipseAttachModel(target,url,targetHeight,faceYaw=Math.PI){
  try{
   const loader=await eclipseLoaderPromise;if(!loader)return false;
@@ -588,7 +589,9 @@ function shoot(){
  if(!shotgun&&ammo<=0){say('SIN MUNICIÓN · RECARGA');return}
  const e=nearest();if(!e)return;
  if(shotgun){shotgunAmmo--;fireCooldown=.72}else{ammo--;fireCooldown=.22}
- shotAnim=.2;aimBlend=1;muzzleFlash.visible=true;setTimeout(()=>{muzzleFlash.visible=false},65);syncWeapon();
+ shotAnim=.24;weaponKick=shotgun?1.25:1;weaponKickSide=(Math.random()-.5)*.12;cameraKick=Math.min(1,cameraKick+(shotgun?.095:.045));aimBlend=1;muzzleFlash.visible=true;setTimeout(()=>{muzzleFlash.visible=false},65);syncWeapon();
+ const casing=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.12,6),new THREE.MeshStandardMaterial({color:0xc99a4d,metalness:.82,roughness:.28}));
+ casing.position.copy(player.position).add(new THREE.Vector3(.42,1.85,-.62).applyAxisAngle(new THREE.Vector3(0,1,0),player.rotation.y));casing.rotation.set(Math.random(),Math.random(),Math.random());scene.add(casing);ejectedCasings.push({mesh:casing,vel:new THREE.Vector3(.9+Math.random()*.5,1.5+Math.random(),.3),life:1.1});
  const start=player.position.clone().add(new THREE.Vector3(.55,1.8,-.7));
  const end=e.g.position.clone().add(new THREE.Vector3(0,.8,0));
  const dir=end.clone().sub(start).normalize();
@@ -624,7 +627,8 @@ function craft(){if(credits<50||cores<2){say('REQUIERE 50 CRÉDITOS + 2 NÚCLEOS
 function update(dt){visualClock.time+=dt;
  if(chargeActive&&playing){chargeFrames--;if(chargeFrames<=0)releaseEclipse();}
  if(hitStopFrames>0){hitStopFrames--;return;}
- for(let i=impactDebris.length-1;i>=0;i--){const d=impactDebris[i];d.life-=dt;d.vel.y-=12*dt;d.mesh.position.addScaledVector(d.vel,dt);d.mesh.rotation.x+=d.spin.x*dt;d.mesh.rotation.y+=d.spin.y*dt;if(d.mesh.position.y<.18){d.mesh.position.y=.18;d.vel.y*=-.28;d.vel.x*=.72;d.vel.z*=.72;}if(d.life<=0){scene.remove(d.mesh);impactDebris.splice(i,1);}}
+ for(let i=ejectedCasings.length-1;i>=0;i--){const c=ejectedCasings[i];c.life-=dt;c.vel.y-=8*dt;c.mesh.position.addScaledVector(c.vel,dt);c.mesh.rotation.x+=dt*9;c.mesh.rotation.z+=dt*6;if(c.life<=0){scene.remove(c.mesh);ejectedCasings.splice(i,1);}}
+  for(let i=impactDebris.length-1;i>=0;i--){const d=impactDebris[i];d.life-=dt;d.vel.y-=12*dt;d.mesh.position.addScaledVector(d.vel,dt);d.mesh.rotation.x+=d.spin.x*dt;d.mesh.rotation.y+=d.spin.y*dt;if(d.mesh.position.y<.18){d.mesh.position.y=.18;d.vel.y*=-.28;d.vel.x*=.72;d.vel.z*=.72;}if(d.life<=0){scene.remove(d.mesh);impactDebris.splice(i,1);}}
 for(const mixer of eclipseModelMixers)mixer.update(dt);for(const m of rippleMats)m.uniforms.uTime.value=visualClock.time;for(const h of heatHaze)h.material.uniforms.uTime.value=visualClock.time;
  // Trees close to the camera smoothly shrink back, keeping the soldier visible.
  if(updateTreeCameraFade()){
@@ -637,10 +641,11 @@ for(const mixer of eclipseModelMixers)mixer.update(dt);for(const m of rippleMats
  if(!playing)return;const inputBlend=1-Math.exp(-dt*18);move.x+=(joyRaw.x-move.x)*inputBlend;move.y+=(joyRaw.y-move.y)*inputBlend;fireCooldown-=dt;slashCooldown-=dt;abilityTime-=dt;dodgeCooldown-=dt;specialCooldown-=dt;dodgeTime=Math.max(0,dodgeTime-dt);if(reloadTime>0){reloadTime-=dt;reloadElapsed+=dt;if(reloadTime<=0){if(reloadWeapon==='shotgun'){let take=Math.min(12-shotgunAmmo,shotgunReserve);shotgunAmmo+=take;shotgunReserve-=take;say('ESCOPETA LISTA')}else if(reloadWeapon==='rifle'){let take=Math.min(maxAmmo-ammo,reserve);ammo+=take;reserve-=take;say('RIFLE LISTO')}reloadWeapon=null;reloadElapsed=0;syncWeapon();saveGame(false)}}let v=new THREE.Vector3(move.x*Math.cos(cameraYaw)+move.y*Math.sin(cameraYaw),0,-move.x*Math.sin(cameraYaw)+move.y*Math.cos(cameraYaw));if(v.length()>1)v.normalize();player.position.addScaledVector(v,dt*5);player.position.x=THREE.MathUtils.clamp(player.position.x,-82,82);player.position.z=THREE.MathUtils.clamp(player.position.z,-82,82);if(v.length()>.05){player.rotation.y=Math.atan2(-v.x,-v.z)}
 // Walk/run cycle and readable weapon/ melee poses
 const speedBlend=THREE.MathUtils.clamp(v.length(),0,1);animClock+=dt*(speedBlend>.72?12.5:8.2);breathClock+=dt;const moving=speedBlend>.05;const run=speedBlend>.72;const stride=moving?Math.sin(animClock)*(run?.9:.53):0;const opposite=Math.sin(animClock+Math.PI);
+weaponKick=Math.max(0,weaponKick-dt*(equipped==='shotgun'?7.5:10.5));weaponKickSide*=Math.max(0,1-dt*13);cameraKick=Math.max(0,cameraKick-dt*3.8);
 leftLeg.rotation.x=stride;rightLeg.rotation.x=opposite*(run?.9:.53);
 leftLeg.rotation.z=moving?Math.cos(animClock)*.045:0;rightLeg.rotation.z=moving?-Math.cos(animClock)*.045:0;
 leftArm.rotation.x=-.24-stride*.34;rightArm.rotation.x=-.43+stride*.12;
-leftArm.rotation.z=.08+Math.sin(breathClock*1.7)*.012;rightArm.rotation.z=-.05;
+leftArm.rotation.z=.08+Math.sin(breathClock*1.7)*.012+weaponKick*.035;rightArm.rotation.z=-.05+weaponKickSide;rightArm.rotation.x+=weaponKick*.24;gun.position.z=-.72+weaponKick*.11;gun.rotation.x=-weaponKick*.09;magazine.rotation.x=weaponKick*.035;
 player.rotation.z=THREE.MathUtils.lerp(player.rotation.z, moving?-v.x*.055:0,Math.min(1,dt*5));
 player.position.y=moving?Math.abs(Math.sin(animClock*2))*(run?.095:.045):Math.sin(breathClock*1.6)*.012;
 player.rotation.x=Math.sin(breathClock*1.6)*.008;
@@ -667,7 +672,7 @@ let behind=new THREE.Vector3(0,4.35,8.2).applyAxisAngle(new THREE.Vector3(0,1,0)
 let target=player.position.clone().add(behind);
 camera.position.lerp(target,1-Math.pow(.018,dt));
 const lookAt=autoLock&&lockedEnemy?lockedEnemy.g.position.clone().add(new THREE.Vector3(0,1,0)):player.position.clone().add(new THREE.Vector3(0,1.55,0));
-const pitchedLook=lookAt.clone().add(new THREE.Vector3(0,cameraPitch*3.0,0));camera.lookAt(pitchedLook);$('count').textContent=enemies.length;$('levelInfo').textContent='NIVEL '+level+' · XP '+xp+'/'+(level*150);syncWeapon();$('ability').textContent=abilityTime>0?Math.ceil(abilityTime)+'s':'PODER';$('dodge').textContent=dodgeCooldown>0?dodgeCooldown.toFixed(1)+'s':'ESQUIVA';$('special').textContent=specialCooldown>0?Math.ceil(specialCooldown)+'s':'ESPECIAL'}
+const pitchedLook=lookAt.clone().add(new THREE.Vector3(0,cameraPitch*3.0+cameraKick*.55,0));camera.lookAt(pitchedLook);$('count').textContent=enemies.length;$('levelInfo').textContent='NIVEL '+level+' · XP '+xp+'/'+(level*150);syncWeapon();$('ability').textContent=abilityTime>0?Math.ceil(abilityTime)+'s':'PODER';$('dodge').textContent=dodgeCooldown>0?dodgeCooldown.toFixed(1)+'s':'ESQUIVA';$('special').textContent=specialCooldown>0?Math.ceil(specialCooldown)+'s':'ESPECIAL'}
 let saveClock=0;let last=performance.now();function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;update(dt);if(playing){saveClock+=dt;if(saveClock>12){saveClock=0;saveGame(false)}}renderer.render(scene,camera);
  // Lightweight visual QA telemetry for user-shared test frames; no expensive readback on every frame.
  if(window.__eclipseVisualQA){window.__eclipseVisualQA.lastFrame={time:performance.now(),width:renderer.domElement.width,height:renderer.domElement.height,objects:scene.children.length,cameraFov:camera.fov,lens:camera.userData.lens,rendererPixelRatio:renderer.getPixelRatio()};}
