@@ -245,10 +245,10 @@ const envTex=new THREE.CanvasTexture(envCanvas);envTex.mapping=THREE.Equirectang
 // 35mm-equivalent cinematic lens framing; preserve mobile portrait composition.
 const camera=new THREE.PerspectiveCamera(isMobileVisual?54.4:37.8,innerWidth/innerHeight,.1,150);
 camera.userData.lens="35mm full-frame equivalent";
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileVisual?1.6:2));renderer.setSize(innerWidth,innerHeight);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileVisual?1.7:2));renderer.setSize(innerWidth,innerHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.08:1.12;renderer.useLegacyLights=false;
 // Texture filtering: sharper PBR detail at oblique camera angles without increasing render resolution.
-const eclipseAnisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),isMobileVisual?8:16);
+const eclipseAnisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),isMobileVisual?12:16);
 // Shared micro-surface atlas for imported armor, creature shells and industrial GLBs.
  const eclipseMicroCanvas=document.createElement('canvas');eclipseMicroCanvas.width=eclipseMicroCanvas.height=512;
  const eclipseMicroCtx=eclipseMicroCanvas.getContext('2d'),eclipseMicroData=eclipseMicroCtx.createImageData(512,512);
@@ -305,11 +305,11 @@ const skyDome=new THREE.Mesh(new THREE.SphereGeometry(145,32,20),new THREE.MeshB
 scene.add(skyDome);
 const eclipseGlow=new THREE.PointLight(0x8c3545,65,95);eclipseGlow.position.set(18,25,-48);scene.add(eclipseGlow);
 
-const key=new THREE.DirectionalLight(0xffdfbd,2.45);key.position.set(-28,16,24);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?2048:3072,isMobileVisual?1536:2048);key.shadow.camera.left=-30;key.shadow.camera.right=30;key.shadow.camera.top=30;key.shadow.camera.bottom=-30;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?2.5:4;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
+const key=new THREE.DirectionalLight(0xffdfbd,2.45);key.position.set(-28,16,24);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?2048:3072,isMobileVisual?2048:2048);key.shadow.camera.left=-30;key.shadow.camera.right=30;key.shadow.camera.top=30;key.shadow.camera.bottom=-30;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?2.5:4;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
 const redLight=new THREE.PointLight(0xb53c48,35,28);redLight.position.set(10,5,-14);scene.add(redLight);
 // Procedural Vesper ground: layered mineral/moss texture, wet clear-coat and subtle terrain relief.
 // VESPER CINEMATIC SURFACE SET: high-resolution albedo, roughness and micro-normal style bump maps.
-const groundCanvas=document.createElement('canvas');groundCanvas.width=groundCanvas.height=isMobileVisual?1280:2048;
+const groundCanvas=document.createElement('canvas');groundCanvas.width=groundCanvas.height=isMobileVisual?1536:2048;
 const gctx=groundCanvas.getContext('2d'),gs=groundCanvas.width;
 gctx.fillStyle='#242d2b';gctx.fillRect(0,0,gs,gs);
 for(let n=0;n<(isMobileVisual?36000:52000);n++){const x=Math.random()*gs,y=Math.random()*gs,r=.6+Math.random()*5;gctx.fillStyle=['rgba(105,124,99,.10)','rgba(8,16,18,.22)','rgba(142,119,83,.08)','rgba(62,82,77,.13)'][n%4];gctx.beginPath();gctx.ellipse(x,y,r*1.5,r*.65,Math.random()*Math.PI,0,Math.PI*2);gctx.fill();}
@@ -448,7 +448,7 @@ const leafMat=new THREE.MeshPhysicalMaterial({color:0x536b55,roughness:.72,metal
 const sporeMat=new THREE.MeshPhysicalMaterial({color:0x4c8d78,emissive:0x173e34,emissiveIntensity:.7,roughness:.72,side:THREE.DoubleSide,transmission:.12,thickness:.3});
 // VESPER NATURAL CANOPY PASS: irregular trunks, branching limbs and layered leaf masses.
 const foliageTrees=[];
-const treeCount=isMobileVisual?58:92;
+const treeCount=isMobileVisual?64:96;
 const trunkGeo=new THREE.CylinderGeometry(.2,.38,1,14,3);
 const branchGeo=new THREE.CylinderGeometry(.04,.105,1,10,2);
 const canopyGeo=new THREE.SphereGeometry(1,18,14);
@@ -515,7 +515,7 @@ function updateTreeCameraFade(){
 const leafShape=new THREE.Shape();leafShape.moveTo(0,-.62);leafShape.quadraticCurveTo(.48,-.18,0,.68);leafShape.quadraticCurveTo(-.42,-.12,0,-.62);
 const leafGeo=new THREE.ShapeGeometry(leafShape,8);leafGeo.rotateX(-Math.PI/2);
 const leafDetailMat=new THREE.MeshPhysicalMaterial({color:0x6e8961,roughness:.78,side:THREE.DoubleSide,transmission:.12,thickness:.22,envMapIntensity:.7});
-const leafCount=isMobileVisual?230:480;const leafDetail=new THREE.InstancedMesh(leafGeo,leafDetailMat,leafCount);const leafDummy=new THREE.Object3D(),leafTint=new THREE.Color();
+const leafCount=isMobileVisual?270:500;const leafDetail=new THREE.InstancedMesh(leafGeo,leafDetailMat,leafCount);const leafDummy=new THREE.Object3D(),leafTint=new THREE.Color();
 for(let i=0;i<leafCount;i++){const tree=foliageTrees[i%foliageTrees.length],angle=Math.random()*Math.PI*2,r=.35+Math.random()*1.25;leafDummy.position.set(tree.x+Math.cos(angle)*r,1.1+Math.random()*3.1,tree.z+Math.sin(angle)*r);leafDummy.rotation.set((Math.random()-.5)*.8,angle,(Math.random()-.5)*.7);const sc=.45+Math.random()*.7;leafDummy.scale.set(sc,sc,sc);leafDummy.updateMatrix();leafDetail.setMatrixAt(i,leafDummy.matrix);leafTint.setHSL(.25+Math.random()*.1,.25+Math.random()*.28,.24+Math.random()*.18);leafDetail.setColorAt(i,leafTint);}
 leafDetail.instanceMatrix.needsUpdate=true;if(leafDetail.instanceColor)leafDetail.instanceColor.needsUpdate=true;scene.add(leafDetail);
 // SCANNED-STYLE GEOLOGY: layered stone grain, mineral veins, pitting and damp darkening.
