@@ -517,7 +517,7 @@ async function eclipseUpgradeSquadMarine(m){
   model.updateMatrixWorld(true);
   const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3());
   const scale=1.78/Math.max(size.y,.01);model.scale.setScalar(scale);model.position.y=-bounds.min.y*scale;
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];for(const material of mats){material=material.clone();material.roughness=Math.max(.32,material.roughness??.6);if(m.index===0&&material.color)material.color.multiplyScalar(.82);if(m.index===2&&material.color)material.color.set(0x9b5960);if(Array.isArray(o.material)){const arr=o.material.slice();arr[arr.indexOf(o.material)]=material;o.material=arr;}else o.material=material;}}}});
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];const clones=mats.map(material=>{const clone=material.clone();clone.roughness=Math.max(.32,clone.roughness??.6);if(m.index===0&&clone.color)clone.color.multiplyScalar(.82);if(m.index===2&&clone.color)clone.color.set(0x9b5960);return clone;});o.material=Array.isArray(o.material)?clones:clones[0];}}});
   m.g.add(model);m.g.updateMatrixWorld(true);
   for(const child of m.g.children)if(child!==model)child.visible=false;
   const mixer=new THREE.AnimationMixer(model),clips=gltf.animations||[];
