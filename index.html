@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.4.0"><title>ECLIPSE 4.4.0 — Animated Squad Upgrade</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.5.0"><title>ECLIPSE 4.5.0 — Cinematic PBR Pass</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -180,14 +180,19 @@ envGrad.addColorStop(0,'#a7bfca');envGrad.addColorStop(.18,'#607e8e');envGrad.ad
 envCtx.fillStyle=envGrad;envCtx.fillRect(0,0,512,256);
 envCtx.fillStyle='rgba(222,235,238,.48)';envCtx.fillRect(0,58,512,7);envCtx.fillStyle='rgba(184,208,214,.22)';envCtx.fillRect(0,65,512,19);
 envCtx.fillStyle='rgba(202,115,111,.5)';envCtx.fillRect(0,151,512,3);
+// Multi-panel industrial HDR-style reflection cards: cool skylight, warm sodium lamps and broken bright apertures.
+for(let k=0;k<7;k++){const x=28+k*72;envCtx.fillStyle='rgba(195,220,228,.2)';envCtx.fillRect(x,38,38,52);envCtx.fillStyle='rgba(235,244,239,.42)';envCtx.fillRect(x+4,42,30,3);envCtx.fillStyle='rgba(255,174,105,.26)';envCtx.fillRect(x+8,148+(k%2)*9,22,5);}
+envCtx.fillStyle='rgba(210,229,232,.18)';for(let y=96;y<132;y+=9)envCtx.fillRect(0,y,512,1);
+
 const envTex=new THREE.CanvasTexture(envCanvas);envTex.mapping=THREE.EquirectangularReflectionMapping;envTex.colorSpace=THREE.SRGBColorSpace;scene.environment=envTex;
 
 // 35mm-equivalent cinematic lens framing; preserve mobile portrait composition.
 const camera=new THREE.PerspectiveCamera(isMobileVisual?54.4:37.8,innerWidth/innerHeight,.1,150);
 camera.userData.lens="35mm full-frame equivalent";
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileVisual?1.25:1.75));renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMappingExposure=isMobileVisual?1.16:1.2;document.body.insertBefore(renderer.domElement,document.body.firstChild);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.08:1.14;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.sortObjects=true;
+renderer.capabilities.logarithmicDepthBuffer&&console.info('ECLIPSE cinematic depth pipeline active');document.body.insertBefore(renderer.domElement,document.body.firstChild);
 scene.add(new THREE.HemisphereLight(0xb8cbd4,0x1c211d,1.28));
 const fillLight=new THREE.DirectionalLight(0x91b6c8,.72);fillLight.position.set(12,9,-18);scene.add(fillLight);
 const warmBounce=new THREE.PointLight(0xd18b69,12,34);warmBounce.position.set(-12,3,8);scene.add(warmBounce);
@@ -473,6 +478,16 @@ const sun=new THREE.Mesh(new THREE.SphereGeometry(3,24,16),new THREE.MeshBasicMa
 
 
 const player=new THREE.Group();scene.add(player);
+// Real-time contact shadow anchors the trooper to the terrain and softens the floating-model look.
+const contactCanvas=document.createElement('canvas');contactCanvas.width=contactCanvas.height=128;
+const contactCtx=contactCanvas.getContext('2d'),contactGrad=contactCtx.createRadialGradient(64,64,5,64,64,62);
+contactGrad.addColorStop(0,'rgba(0,0,0,.52)');contactGrad.addColorStop(.42,'rgba(0,0,0,.3)');contactGrad.addColorStop(1,'rgba(0,0,0,0)');
+contactCtx.fillStyle=contactGrad;contactCtx.fillRect(0,0,128,128);
+const contactTex=new THREE.CanvasTexture(contactCanvas);
+const contactShadow=new THREE.Mesh(new THREE.PlaneGeometry(2.15,1.55),new THREE.MeshBasicMaterial({map:contactTex,transparent:true,depthWrite:false,opacity:.8,polygonOffset:true,polygonOffsetFactor:-2}));
+contactShadow.rotation.x=-Math.PI/2;contactShadow.position.y=.012;contactShadow.renderOrder=2;scene.add(contactShadow);
+const playerRimCyan=new THREE.PointLight(0x6ab9d0,2.8,4.5);playerRimCyan.position.set(-.9,1.45,.25);player.add(playerRimCyan);
+const playerRimWarm=new THREE.PointLight(0xd77a55,2.1,3.8);playerRimWarm.position.set(.8,1.1,-.3);player.add(playerRimWarm);
 let weaponKick=0,weaponKickSide=0,cameraKick=0;const ejectedCasings=[];
 async function eclipseAttachModel(target,url,targetHeight,faceYaw=Math.PI){
  try{
@@ -766,6 +781,8 @@ const dodgeBlend=dodgeTime>0?Math.sin((dodgeTime/.34)*Math.PI):0;
 player.rotation.z=THREE.MathUtils.lerp(player.rotation.z,dodgeTime>0?-Math.sign(move.x||1)*.48:(moving?-v.x*.055:0),Math.min(1,dt*(dodgeTime>0?15:5)));
 player.rotation.x=THREE.MathUtils.lerp(player.rotation.x,dodgeTime>0?-.42:Math.sin(breathClock*1.6)*.008,Math.min(1,dt*12));
 player.position.y=dodgeTime>0?-.12*dodgeBlend:(moving?Math.abs(Math.sin(animClock*2))*(run?.095:.045):Math.sin(breathClock*1.6)*.012);
+contactShadow.position.x=player.position.x;contactShadow.position.z=player.position.z;contactShadow.rotation.z=-player.rotation.y;
+contactShadow.material.opacity=THREE.MathUtils.lerp(contactShadow.material.opacity,.8-(run?.08:0),Math.min(1,dt*5));
 if(reloadTime>0){const p=reloadElapsed/(reloadDuration||1),phase=Math.max(0,Math.min(1,p));const dip=Math.sin(Math.PI*phase);rightArm.rotation.x=-.32+dip*.85;rightArm.rotation.z=.18+dip*.2;leftArm.rotation.x=-.22+dip*.9;leftArm.rotation.z=-.3;
  const removeMag=phase>.3&&phase<.7;magazine.visible=!removeMag;magazine.position.y=removeMag?-.48:-.31;magazine.rotation.x=removeMag?-.35:0;bolt.position.z=-.88+(phase>.72?.1:0);leftArm.rotation.y=-.12+Math.sin(phase*Math.PI)*.28;
  }
