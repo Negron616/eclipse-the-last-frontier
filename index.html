@@ -900,7 +900,7 @@ function closeBag(){$('inventory').style.display='none';playing=true;last=perfor
 $('inventory').addEventListener('pointerdown',e=>{if(e.target===$('inventory'))closeBag()});$('inventory').querySelector('.modal').addEventListener('pointerdown',e=>e.stopPropagation());
 function craft(){if(credits<50||cores<2){say('REQUIERE 50 CRÉDITOS + 2 NÚCLEOS');return}credits-=50;cores-=2;weaponLevel++;damage+=.35;maxAmmo+=5;ammo=maxAmmo;gun.scale.z=1+weaponLevel*.12;gun.material.emissive=new THREE.Color(0x143d49);gun.material.emissiveIntensity=.25*weaponLevel;$('resources').textContent=credits+' CR · '+cores+' NÚC';say('RIFLE MEJORADO · MK.'+weaponLevel);refreshInventory();saveGame(false)}
 
-function update(dt){visualClock.time+=dt;eclipseSimulateCape(visualClock.time,Math.min(1,Math.abs(speedBlend||0)));for(const fu of eclipseFogUniforms)fu.uTime.value=visualClock.time;
+function update(dt){visualClock.time+=dt;eclipseSimulateCape(visualClock.time,Math.min(1,Math.hypot(move.x,move.y)));for(const fu of eclipseFogUniforms)fu.uTime.value=visualClock.time;
  if(chargeActive&&playing){chargeFrames--;if(chargeFrames<=0)releaseEclipse();}
  if(hitStopFrames>0){hitStopFrames--;return;}
  for(let i=ejectedCasings.length-1;i>=0;i--){const c=ejectedCasings[i];c.life-=dt;c.vel.y-=8*dt;c.mesh.position.addScaledVector(c.vel,dt);c.mesh.rotation.x+=dt*9;c.mesh.rotation.z+=dt*6;if(c.life<=0){scene.remove(c.mesh);ejectedCasings.splice(i,1);}}
