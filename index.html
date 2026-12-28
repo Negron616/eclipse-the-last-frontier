@@ -134,7 +134,7 @@ const eclipseModelMixers=[];
 let eclipsePlayerRig=null,weaponSocket=null;
 function eclipseChooseClip(clips,kind){
  const patterns={idle:/idle|stand|breath/i,walk:/walk|jog/i,run:/run|sprint/i,dodge:/dodge|roll|evade/i,reload:/reload|magazine/i,fire:/fire|shoot|aim/i,melee:/melee|attack|slash/i,hit:/hit|hurt|damage/i,death:/death|die|dead/i};
- const re=patterns[kind];return clips.find(c=>re.test(c.name)&&!/death|die|dead|fall/i.test(c.name))||null;
+ const re=patterns[kind];return clips.find(c=>re.test(c.name)&&(kind==='death'||!/death|die|dead|fall/i.test(c.name)))||null;
 }
 function eclipseSetPlayerAnimation(kind){
  const rig=eclipsePlayerRig;if(!rig)return;
@@ -430,9 +430,14 @@ async function eclipseAttachModel(target,url,targetHeight,faceYaw=Math.PI){
   const bones=[];model.traverse(o=>{if(o.isBone)bones.push(o)});
   const handBone=bones.find(b=>/right.*hand|hand.*right|mixamorig.*righthand|righthand/i.test(b.name))||bones.find(b=>/right.*wrist|wrist.*right/i.test(b.name));
   const mixer=new THREE.AnimationMixer(model),actions={};
+  const availableClips=gltf.animations||[];
   for(const kind of ['idle','walk','run','dodge','reload','fire','melee','hit','death']){
-   const clip=eclipseChooseClip(gltf.animations||[],kind);if(clip){const action=mixer.clipAction(clip);action.setLoop(kind==='death'?THREE.LoopOnce:THREE.LoopRepeat,kind==='death'?1:Infinity);if(kind==='death')action.clampWhenFinished=true;actions[kind]=action;}
+   const clip=eclipseChooseClip(availableClips,kind);if(clip){const action=mixer.clipAction(clip);action.setLoop(kind==='death'?THREE.LoopOnce:THREE.LoopRepeat,kind==='death'?1:Infinity);if(kind==='death')action.clampWhenFinished=true;actions[kind]=action;}
   }
+  const safeFallback=availableClips.find(c=>!/death|die|dead|fall|hit|hurt|attack|knock/i.test(c.name));
+  if(!actions.idle&&safeFallback)actions.idle=mixer.clipAction(safeFallback);
+  if(!actions.walk&&actions.run)actions.walk=actions.run;
+  if(!actions.run&&actions.walk)actions.run=actions.walk;
   eclipsePlayerRig={model,bones,handBone,mixer,actions,currentAction:null,currentKind:null,clips:(gltf.animations||[]).map(c=>c.name)};
   if(actions.idle)eclipseSetPlayerAnimation('idle');
   eclipseModelMixers.push(mixer);
