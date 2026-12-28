@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.5.0"><title>ECLIPSE 4.5.0 — Cinematic PBR Pass</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.6.0"><title>ECLIPSE 4.6.0 — PBR Detail & Shadow Pass</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -190,17 +190,21 @@ const envTex=new THREE.CanvasTexture(envCanvas);envTex.mapping=THREE.Equirectang
 const camera=new THREE.PerspectiveCamera(isMobileVisual?54.4:37.8,innerWidth/innerHeight,.1,150);
 camera.userData.lens="35mm full-frame equivalent";
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileVisual?1.25:1.75));renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.08:1.14;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.sortObjects=true;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.04:1.09;
+// Texture filtering: sharper PBR detail at oblique camera angles without increasing render resolution.
+const eclipseAnisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),isMobileVisual?4:8);
+function eclipseTuneMaterial(material){if(!material)return;for(const key of ['map','roughnessMap','metalnessMap','normalMap','bumpMap','aoMap','emissiveMap','alphaMap']){const tex=material[key];if(tex&&tex.isTexture){tex.anisotropy=eclipseAnisotropy;tex.needsUpdate=true;}}if('envMapIntensity'in material)material.envMapIntensity=Math.max(material.envMapIntensity||0,1.15);}
+
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.sortObjects=true;renderer.info.autoReset=true;
 renderer.capabilities.logarithmicDepthBuffer&&console.info('ECLIPSE cinematic depth pipeline active');document.body.insertBefore(renderer.domElement,document.body.firstChild);
-scene.add(new THREE.HemisphereLight(0xb8cbd4,0x1c211d,1.28));
-const fillLight=new THREE.DirectionalLight(0x91b6c8,.72);fillLight.position.set(12,9,-18);scene.add(fillLight);
-const warmBounce=new THREE.PointLight(0xd18b69,12,34);warmBounce.position.set(-12,3,8);scene.add(warmBounce);
+scene.add(new THREE.HemisphereLight(0xb8cbd4,0x1c211d,1.12));
+const fillLight=new THREE.DirectionalLight(0x91b6c8,.62);fillLight.position.set(12,9,-18);scene.add(fillLight);
+const warmBounce=new THREE.PointLight(0xd18b69,9,34);warmBounce.position.set(-12,3,8);scene.add(warmBounce);
 const skyDome=new THREE.Mesh(new THREE.SphereGeometry(145,32,20),new THREE.MeshBasicMaterial({color:0x182735,side:THREE.BackSide}));
 scene.add(skyDome);
 const eclipseGlow=new THREE.PointLight(0x8c3545,65,95);eclipseGlow.position.set(18,25,-48);scene.add(eclipseGlow);
 
-const key=new THREE.DirectionalLight(0xffdfbd,3.5);key.position.set(-28,7,24);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?1536:2048,isMobileVisual?1536:2048);key.shadow.camera.left=-30;key.shadow.camera.right=30;key.shadow.camera.top=30;key.shadow.camera.bottom=-30;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?2.5:4;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
+const key=new THREE.DirectionalLight(0xffdfbd,3.15);key.position.set(-28,7,24);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?1536:2048,isMobileVisual?1536:2048);key.shadow.camera.left=-30;key.shadow.camera.right=30;key.shadow.camera.top=30;key.shadow.camera.bottom=-30;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?2.5:4;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
 const redLight=new THREE.PointLight(0xb53c48,35,28);redLight.position.set(10,5,-14);scene.add(redLight);
 // Procedural Vesper ground: layered mineral/moss texture, wet clear-coat and subtle terrain relief.
 // VESPER CINEMATIC SURFACE SET: high-resolution albedo, roughness and micro-normal style bump maps.
@@ -486,8 +490,8 @@ contactCtx.fillStyle=contactGrad;contactCtx.fillRect(0,0,128,128);
 const contactTex=new THREE.CanvasTexture(contactCanvas);
 const contactShadow=new THREE.Mesh(new THREE.PlaneGeometry(2.15,1.55),new THREE.MeshBasicMaterial({map:contactTex,transparent:true,depthWrite:false,opacity:.8,polygonOffset:true,polygonOffsetFactor:-2}));
 contactShadow.rotation.x=-Math.PI/2;contactShadow.position.y=.012;contactShadow.renderOrder=2;scene.add(contactShadow);
-const playerRimCyan=new THREE.PointLight(0x6ab9d0,2.8,4.5);playerRimCyan.position.set(-.9,1.45,.25);player.add(playerRimCyan);
-const playerRimWarm=new THREE.PointLight(0xd77a55,2.1,3.8);playerRimWarm.position.set(.8,1.1,-.3);player.add(playerRimWarm);
+const playerRimCyan=new THREE.PointLight(0x6ab9d0,2.0,4.5);playerRimCyan.position.set(-.9,1.45,.25);player.add(playerRimCyan);
+const playerRimWarm=new THREE.PointLight(0xd77a55,1.55,3.8);playerRimWarm.position.set(.8,1.1,-.3);player.add(playerRimWarm);
 let weaponKick=0,weaponKickSide=0,cameraKick=0;const ejectedCasings=[];
 async function eclipseAttachModel(target,url,targetHeight,faceYaw=Math.PI){
  try{
@@ -497,7 +501,7 @@ async function eclipseAttachModel(target,url,targetHeight,faceYaw=Math.PI){
   const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3());
   if(!Number.isFinite(size.y)||size.y<.05)return false;
   const scale=targetHeight/size.y;model.scale.setScalar(scale);model.position.y=-bounds.min.y*scale;model.rotation.y=Math.PI;model.rotation.y=faceYaw;
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){if('envMapIntensity'in m)m.envMapIntensity=1.1;if(m.roughness!==undefined)m.roughness=Math.max(.3,m.roughness);}}}});
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){eclipseTuneMaterial(m);if(m.roughness!==undefined)m.roughness=THREE.MathUtils.clamp(m.roughness,.38,.88);if(m.metalness!==undefined)m.metalness=THREE.MathUtils.clamp(m.metalness,0,.92);}}}});
   target.add(model);
   const bones=[];model.traverse(o=>{if(o.isBone)bones.push(o)});
   const handBone=bones.find(b=>/right.*hand|hand.*right|mixamorig.*righthand|righthand|hand[_ .-]?r|r_hand/i.test(b.name))||bones.find(b=>/right.*wrist|wrist.*right|wrist[_ .-]?r/i.test(b.name));
@@ -532,7 +536,7 @@ async function eclipseUpgradeSquadMarine(m){
   model.updateMatrixWorld(true);
   const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3());
   const scale=1.78/Math.max(size.y,.01);model.scale.setScalar(scale);model.position.y=-bounds.min.y*scale;
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];const clones=mats.map(material=>{const clone=material.clone();clone.roughness=Math.max(.32,clone.roughness??.6);if(m.index===0&&clone.color)clone.color.multiplyScalar(.82);if(m.index===2&&clone.color)clone.color.set(0x9b5960);return clone;});o.material=Array.isArray(o.material)?clones:clones[0];}}});
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];const clones=mats.map(material=>{const clone=material.clone();eclipseTuneMaterial(clone);clone.roughness=THREE.MathUtils.clamp(clone.roughness??.6,.4,.88);if(m.index===0&&clone.color)clone.color.multiplyScalar(.82);if(m.index===2&&clone.color)clone.color.set(0x9b5960);return clone;});o.material=Array.isArray(o.material)?clones:clones[0];}}});
   m.g.add(model);m.g.updateMatrixWorld(true);
   for(const child of m.g.children)if(child!==model)child.visible=false;
   const mixer=new THREE.AnimationMixer(model),clips=gltf.animations||[];
@@ -782,6 +786,8 @@ player.rotation.z=THREE.MathUtils.lerp(player.rotation.z,dodgeTime>0?-Math.sign(
 player.rotation.x=THREE.MathUtils.lerp(player.rotation.x,dodgeTime>0?-.42:Math.sin(breathClock*1.6)*.008,Math.min(1,dt*12));
 player.position.y=dodgeTime>0?-.12*dodgeBlend:(moving?Math.abs(Math.sin(animClock*2))*(run?.095:.045):Math.sin(breathClock*1.6)*.012);
 contactShadow.position.x=player.position.x;contactShadow.position.z=player.position.z;contactShadow.rotation.z=-player.rotation.y;
+// Keep the main shadow camera centered on the active combat area as the player traverses VESPER.
+key.position.x=player.position.x-28;key.position.z=player.position.z+24;key.target.position.x=player.position.x;key.target.position.z=player.position.z;key.target.updateMatrixWorld();
 contactShadow.material.opacity=THREE.MathUtils.lerp(contactShadow.material.opacity,.8-(run?.08:0),Math.min(1,dt*5));
 if(reloadTime>0){const p=reloadElapsed/(reloadDuration||1),phase=Math.max(0,Math.min(1,p));const dip=Math.sin(Math.PI*phase);rightArm.rotation.x=-.32+dip*.85;rightArm.rotation.z=.18+dip*.2;leftArm.rotation.x=-.22+dip*.9;leftArm.rotation.z=-.3;
  const removeMag=phase>.3&&phase<.7;magazine.visible=!removeMag;magazine.position.y=removeMag?-.48:-.31;magazine.rotation.x=removeMag?-.35:0;bolt.position.z=-.88+(phase>.72?.1:0);leftArm.rotation.y=-.12+Math.sin(phase*Math.PI)*.28;
@@ -812,6 +818,8 @@ let target=player.position.clone().add(behind);
 camera.position.lerp(target,1-Math.pow(.018,dt));
 const lookAt=autoLock&&lockedEnemy?lockedEnemy.g.position.clone().add(new THREE.Vector3(0,1,0)):player.position.clone().add(new THREE.Vector3(0,1.55,0));
 const pitchedLook=lookAt.clone().add(new THREE.Vector3(0,cameraPitch*3.0+cameraKick*.55,0));camera.lookAt(pitchedLook);$('count').textContent=enemies.length;$('levelInfo').textContent='NIVEL '+level+' · XP '+xp+'/'+(level*150);syncWeapon();$('ability').textContent=abilityTime>0?Math.ceil(abilityTime)+'s':'PODER';$('dodge').textContent=dodgeCooldown>0?dodgeCooldown.toFixed(1)+'s':'ESQUIVA';$('special').textContent=specialCooldown>0?Math.ceil(specialCooldown)+'s':'ESPECIAL'}
+// Apply anisotropic filtering to procedural terrain, rock and architecture maps once at scene setup.
+scene.traverse(o=>{if(o.isMesh&&o.material){for(const material of (Array.isArray(o.material)?o.material:[o.material]))eclipseTuneMaterial(material);}});
 let saveClock=0;let last=performance.now();function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;update(dt);if(playing){saveClock+=dt;if(saveClock>12){saveClock=0;saveGame(false)}}renderer.render(scene,camera);
  // Lightweight visual QA telemetry for user-shared test frames; no expensive readback on every frame.
  if(window.__eclipseVisualQA){window.__eclipseVisualQA.lastFrame={time:performance.now(),width:renderer.domElement.width,height:renderer.domElement.height,objects:scene.children.length,cameraFov:camera.fov,lens:camera.userData.lens,rendererPixelRatio:renderer.getPixelRatio()};}
