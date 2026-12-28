@@ -440,7 +440,8 @@ for(let i=0;i<4;i++){const mist=new THREE.Mesh(new THREE.PlaneGeometry(12,2.4),f
  const vesperLeafGeo=new THREE.SphereGeometry(1,7,5);
  const vesperVineGroup=new THREE.Group();scene.add(vesperVineGroup);
  const vineLeafInstances=vesperLeafMats.map(m=>{const mesh=new THREE.InstancedMesh(vesperLeafGeo,m,isMobileVisual?150:260);mesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);vesperVineGroup.add(mesh);return mesh;});
- const vineLeafCounts=vesperLeafInstances.map(()=>0),vineDummy=new THREE.Object3D();
+ const vineLeafCounts=vesperLeafMats.map(function(){return 0;});
+ const vineDummy=new THREE.Object3D();
  for(let i=0;i<(isMobileVisual?18:30);i++){
   const x=-15+Math.random()*30,z=-8-Math.random()*20,len=2.2+Math.random()*5.2;
   const points=[];for(let j=0;j<7;j++){const t=j/6;points.push(new THREE.Vector3(x+Math.sin(t*4+i)*(.25+t*.5),11.8-len*t,z+Math.cos(t*3+i)*.35));}
