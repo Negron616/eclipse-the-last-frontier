@@ -481,7 +481,7 @@ async function eclipseAttachModel(target,url,targetHeight,faceYaw=Math.PI){
   model.updateMatrixWorld(true);
   const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3());
   if(!Number.isFinite(size.y)||size.y<.05)return false;
-  const scale=targetHeight/size.y;model.scale.setScalar(scale);model.position.y=-bounds.min.y*scale;model.rotation.y=faceYaw;
+  const scale=targetHeight/size.y;model.scale.setScalar(scale);model.position.y=-bounds.min.y*scale;model.rotation.y=Math.PI;model.rotation.y=faceYaw;
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){if('envMapIntensity'in m)m.envMapIntensity=1.1;if(m.roughness!==undefined)m.roughness=Math.max(.3,m.roughness);}}}});
   target.add(model);
   const bones=[];model.traverse(o=>{if(o.isBone)bones.push(o)});
@@ -544,7 +544,7 @@ const helmetRing=new THREE.Mesh(new THREE.TorusGeometry(.31,.045,8,24),edge);hel
 // Armor realism pass: layered segmented plates, fasteners, utility modules and rifle optics.
 // CC0 Quaternius soldier model replaces the block-built hero when loaded.
 // Realistic CC0 sci-fi trooper (19.4k tris, embedded PBR textures); rigged motion pack hosted by Vinish.
-eclipseReplaceFallback(player,'https://vinish-models.pages.dev/sci-fi-soldiers/sci-fi-trooper.glb',1.83,0).then(ok=>{if(!ok)eclipseReplaceFallback(player,'assets/characters/q-toonshooter-character-soldier.glb',2.55,Math.PI);});
+eclipseReplaceFallback(player,'https://vinish-models.pages.dev/sci-fi-soldiers/sci-fi-trooper.glb',1.83,Math.PI).then(ok=>{if(!ok)eclipseReplaceFallback(player,'assets/characters/q-toonshooter-character-soldier.glb',2.55,Math.PI);});
 
 const armorSeam=new THREE.MeshStandardMaterial({color:0x111b22,metalness:.72,roughness:.42});
 const warmMetal=new THREE.MeshPhysicalMaterial({color:0x77858a,metalness:.86,roughness:.28,clearcoat:.45});
@@ -630,7 +630,7 @@ function makeMarine(index){
  const legs=[];for(const side of [-1,1]){const leg=new THREE.Group();leg.position.set(side*.2,.68,0);g.add(leg);box(leg,.25,.68,.28,darkM,0,-.28,0);box(leg,.3,.16,.42,armorM,0,-.62,-.06);legs.push(leg)}
  const badge=box(g,.19,.19,.06,redM,0,1.48,-.24);scene.add(g);return {g,legs,armL,armR,foreL,foreR,phase:index*1.7,fire:1+index*.35,index,recoil:0};
 }
-for(let i=0;i<3;i++){const m=makeMarine(i);m.g.position.set(player.position.x+(i-1)*2.2,0,player.position.z+3.2+Math.abs(i-1));squad.push(m);eclipseUpgradeSquadMarine(m);}
+for(let i=0;i<3;i++){const m=makeMarine(i);m.g.position.set(player.position.x+(i-1)*2.2,0,player.position.z+3.2+Math.abs(i-1));squad.push(m);if(!isMobileVisual||i<2)eclipseUpgradeSquadMarine(m);}
 let cameraPitch=0.18, cameraDistance=8.2, cameraHeight=4.35, cameraSmooth=0.12;
 let reloadWeapon=null;
 let xp=0,level=1,beaconsDone=0;let hp=100,maxHp=100,ammo=30,maxAmmo=30,reserve=90,credits=0,cores=0,weaponLevel=1,damage=1,kills=0,playing=false,fireCooldown=0,slashCooldown=0,reloadTime=0,abilityTime=0,move={x:0,y:0},joy=false,joyId=null,cameraYaw=0,dragging=false,lastTouchX=0;
