@@ -228,7 +228,7 @@ const isMobileVisual=matchMedia('(max-width: 700px)').matches;
 const mat=(color,metalness=.35,roughness=.55)=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,envMapIntensity:1.15,clearcoat:metalness>.5?.42:.08,clearcoatRoughness:.28});
 function box(parent,w,h,d,material,x,y,z){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function sphere(parent,r,material,x,y,z){let o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x101923);scene.fog=new THREE.FogExp2(0x26343a,.009);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x332d29);scene.fog=new THREE.FogExp2(0x51443a,.008);
 // Procedural studio-sky environment map: gives metal, visor and wet surfaces coherent reflections without a heavy HDR download.
 const envCanvas=document.createElement('canvas');envCanvas.width=512;envCanvas.height=256;
 const envCtx=envCanvas.getContext('2d');const envGrad=envCtx.createLinearGradient(0,0,0,256);
@@ -299,14 +299,14 @@ window.__eclipsePBR={create(color=0x87949a,roughness=.48,metalness=.55){const m=
 })();
 
 scene.add(new THREE.HemisphereLight(0xc5d6df,0x20251f,1.28));
-const fillLight=new THREE.DirectionalLight(0x91b6c8,.62);fillLight.position.set(12,9,-18);scene.add(fillLight);
-const warmBounce=new THREE.PointLight(0xd18b69,9,34);warmBounce.position.set(-12,3,8);scene.add(warmBounce);
+const fillLight=new THREE.DirectionalLight(0x8296a5,.38);fillLight.position.set(12,9,-18);scene.add(fillLight);
+const warmBounce=new THREE.PointLight(0xe7a36b,7,34);warmBounce.position.set(-12,3,8);scene.add(warmBounce);
 const skyDome=new THREE.Mesh(new THREE.SphereGeometry(145,32,20),new THREE.MeshBasicMaterial({color:0x182735,side:THREE.BackSide}));
 scene.add(skyDome);
 const eclipseGlow=new THREE.PointLight(0x8c3545,65,95);eclipseGlow.position.set(18,25,-48);scene.add(eclipseGlow);
 
-const key=new THREE.DirectionalLight(0xffdfbd,2.45);key.position.set(-28,16,24);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?1024:2048,isMobileVisual?1024:2048);key.shadow.camera.left=-30;key.shadow.camera.right=30;key.shadow.camera.top=30;key.shadow.camera.bottom=-30;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?2.5:4;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
-const redLight=new THREE.PointLight(0xb53c48,35,28);redLight.position.set(10,5,-14);scene.add(redLight);
+const key=new THREE.DirectionalLight(0xffbd78,2.15);key.position.set(-34,10,28);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?1024:2048,isMobileVisual?1024:2048);key.shadow.camera.left=-30;key.shadow.camera.right=30;key.shadow.camera.top=30;key.shadow.camera.bottom=-30;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?2.5:4;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
+const redLight=new THREE.PointLight(0xb53c48,27,28);redLight.position.set(10,5,-14);scene.add(redLight);
 // Procedural Vesper ground: layered mineral/moss texture, wet clear-coat and subtle terrain relief.
 // VESPER CINEMATIC SURFACE SET: high-resolution albedo, roughness and micro-normal style bump maps.
 const groundCanvas=document.createElement('canvas');groundCanvas.width=groundCanvas.height=isMobileVisual?1024:1536;
@@ -320,7 +320,7 @@ const detailCanvas=document.createElement('canvas');detailCanvas.width=detailCan
 for(let y=0;y<512;y++)for(let x=0;x<512;x++){const p=(y*512+x)*4,n=90+Math.random()*150;detail.data[p]=n;detail.data[p+1]=n;detail.data[p+2]=n;detail.data[p+3]=255;}dctx.putImageData(detail,0,0);
 const roughTex=new THREE.CanvasTexture(detailCanvas);roughTex.wrapS=roughTex.wrapT=THREE.RepeatWrapping;roughTex.repeat.set(10,10);
 const bumpTex=new THREE.CanvasTexture(detailCanvas);bumpTex.wrapS=bumpTex.wrapT=THREE.RepeatWrapping;bumpTex.repeat.set(14,14);
-const groundMat=new THREE.MeshPhysicalMaterial({map:groundTex,roughnessMap:roughTex,bumpMap:bumpTex,bumpScale:.22,color:0xc6cec0,roughness:.73,metalness:.025,envMapIntensity:.9,clearcoat:.42,clearcoatRoughness:.2});
+const groundMat=new THREE.MeshPhysicalMaterial({map:groundTex,roughnessMap:roughTex,bumpMap:bumpTex,bumpScale:.28,color:0xc6cec0,roughness:.68,metalness:.025,envMapIntensity:1.05,clearcoat:.62,clearcoatRoughness:.16});
 // FastNoise-style lightweight fractal terrain field (deterministic, allocation-free, mobile-safe).
 function eclipseHashNoise(x,z){const n=Math.sin(x*127.1+z*311.7)*43758.5453;return (n-Math.floor(n))*2-1;}
 function eclipseSmoothNoise(x,z){const ix=Math.floor(x),iz=Math.floor(z),fx=x-ix,fz=z-iz,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);const a=eclipseHashNoise(ix,iz),b=eclipseHashNoise(ix+1,iz),c=eclipseHashNoise(ix,iz+1),d=eclipseHashNoise(ix+1,iz+1);return THREE.MathUtils.lerp(THREE.MathUtils.lerp(a,b,u),THREE.MathUtils.lerp(c,d,u),v);}
@@ -358,8 +358,8 @@ function makeSurfaceTexture(kind){
 const alloyAlbedo=makeSurfaceTexture('metal'),barkAlbedo=makeSurfaceTexture('bark');
 const alloyRough=makeSurfaceTexture('rough');alloyRough.colorSpace=THREE.NoColorSpace;
 
-const ruinMetal=new THREE.MeshPhysicalMaterial({map:alloyAlbedo,roughnessMap:alloyRough,bumpMap:alloyRough,bumpScale:.045,color:0x9aa8aa,metalness:.78,roughness:.48,envMapIntensity:1.35,clearcoat:.34,clearcoatRoughness:.25});
-const ruinEdge=new THREE.MeshPhysicalMaterial({map:alloyAlbedo,roughnessMap:alloyRough,bumpMap:alloyRough,bumpScale:.025,color:0x9eaaad,metalness:.82,roughness:.34,envMapIntensity:1.4,clearcoat:.28});
+const ruinMetal=new THREE.MeshPhysicalMaterial({map:alloyAlbedo,roughnessMap:alloyRough,bumpMap:alloyRough,bumpScale:.065,color:0x9aa8aa,metalness:.78,roughness:.48,envMapIntensity:1.5,clearcoat:.48,clearcoatRoughness:.22});
+const ruinEdge=new THREE.MeshPhysicalMaterial({map:alloyAlbedo,roughnessMap:alloyRough,bumpMap:alloyRough,bumpScale:.04,color:0x9eaaad,metalness:.82,roughness:.34,envMapIntensity:1.55,clearcoat:.5,clearcoatRoughness:.18});
 const beaconCanvas=document.createElement('canvas');beaconCanvas.width=beaconCanvas.height=128;const beaconCtx=beaconCanvas.getContext('2d');beaconCtx.fillStyle='#06191d';beaconCtx.fillRect(0,0,128,128);const beaconGrad=beaconCtx.createRadialGradient(64,64,4,64,64,62);beaconGrad.addColorStop(0,'#bfffff');beaconGrad.addColorStop(.22,'#39e9ee');beaconGrad.addColorStop(.58,'#087b86');beaconGrad.addColorStop(1,'#001015');beaconCtx.fillStyle=beaconGrad;beaconCtx.fillRect(0,0,128,128);const beaconEmissiveMap=new THREE.CanvasTexture(beaconCanvas);beaconEmissiveMap.colorSpace=THREE.SRGBColorSpace;beaconEmissiveMap.anisotropy=eclipseAnisotropy;
 const ruinGlow=new THREE.MeshStandardMaterial({color:0x6fc6c7,emissive:0xffffff,emissiveMap:beaconEmissiveMap,emissiveIntensity:1.7,roughness:.32,metalness:.18});
 const ruinCount=isMobileVisual?10:18;
@@ -378,8 +378,8 @@ for(let i=0;i<ruinCount;i++){
 (async()=>{const loader=await eclipseLoaderPromise;if(!loader)return;const urls=['assets/sci-fi/k-modular-space-corridor-wide.glb','assets/sci-fi/k-modular-space-room-large.glb','assets/sci-fi/k-space-station-wall-door.glb'];const spots=[[-8,0,-17],[0,0,-21],[8,0,-17]];for(let i=0;i<urls.length;i++){try{const part=(await loader.loadAsync(ECLIPSE_ASSET_BASE+urls[i])).scene;part.position.set(...spots[i]);part.rotation.y=i===1?Math.PI:0;part.scale.setScalar(i===1?1.8:1.35);part.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});scene.add(part);}catch(e){console.warn('Outpost asset unavailable',urls[i],e);}}})();
 // VESPER INDUSTRIAL RUIN: abandoned refinery vista inspired by the supplied visual target.
 const industrialSet=new THREE.Group();scene.add(industrialSet);
-const ruinSteel=new THREE.MeshStandardMaterial({color:0x263239,metalness:.78,roughness:.42});
-const rustSteel=new THREE.MeshStandardMaterial({color:0x554238,metalness:.68,roughness:.58});
+const ruinSteel=new THREE.MeshPhysicalMaterial({color:0x263239,metalness:.78,roughness:.42,clearcoat:.42,clearcoatRoughness:.28,envMapIntensity:1.35});
+const rustSteel=new THREE.MeshPhysicalMaterial({color:0x554238,metalness:.68,roughness:.58,clearcoat:.22,clearcoatRoughness:.48,envMapIntensity:1.1});
 const hazardGlow=new THREE.MeshStandardMaterial({color:0x8eb6bd,emissive:0x315966,emissiveIntensity:1.15,metalness:.55,roughness:.32});
 function ruinBeam(x,y,z,w,h,d,material=ruinSteel,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.rotation.z=rz;m.castShadow=true;m.receiveShadow=true;industrialSet.add(m);return m;}
 function ruinPipe(a,b,r=.22,material=rustSteel){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),dir=bv.clone().sub(av);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,dir.length(),10),material);m.position.copy(av).add(bv).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());m.castShadow=true;m.receiveShadow=true;industrialSet.add(m);return m;}
@@ -405,8 +405,8 @@ for(let i=0;i<12;i++){const x=-13+i*2.35;ruinBeam(x,5.55,-24,.08,.95,.08,rustSte
  ];for(const [url,pos,targetWidth,yaw] of entries){try{const model=(await loader.loadAsync(ECLIPSE_ASSET_BASE+url)).scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),scale=targetWidth/Math.max(size.x,.001);model.scale.setScalar(scale);model.position.set(pos[0],pos[1]-bounds.min.y*scale,pos[2]);model.rotation.y=yaw;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){if(m.roughness!==undefined)m.roughness=Math.min(.82,Math.max(.34,m.roughness));if('envMapIntensity'in m)m.envMapIntensity=1.25;}}}});scene.add(model);}catch(e){console.warn('Industrial asset unavailable:',url,e);}}})();
 // FOREGROUND SETPIECE: bring the industrial ruin into the actual third-person camera frustum at spawn.
 const foregroundRuin=new THREE.Group();scene.add(foregroundRuin);
-const fgSteel=new THREE.MeshStandardMaterial({color:0x202a30,metalness:.82,roughness:.38});
-const fgRust=new THREE.MeshStandardMaterial({color:0x4b382d,metalness:.64,roughness:.56});
+const fgSteel=new THREE.MeshPhysicalMaterial({color:0x202a30,metalness:.82,roughness:.38,clearcoat:.5,clearcoatRoughness:.2,envMapIntensity:1.45});
+const fgRust=new THREE.MeshPhysicalMaterial({color:0x4b382d,metalness:.64,roughness:.56,clearcoat:.24,clearcoatRoughness:.42,envMapIntensity:1.15});
 const fgConcrete=new THREE.MeshStandardMaterial({color:0x41494a,metalness:.18,roughness:.91});
 const fgWindow=new THREE.MeshStandardMaterial({color:0x152a31,emissive:0x2a7783,emissiveIntensity:.7,metalness:.55,roughness:.28});
 function fgBox(x,y,z,w,h,d,m=fgSteel,rz=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.rotation.z=rz;o.castShadow=true;o.receiveShadow=true;foregroundRuin.add(o);return o;}
@@ -525,7 +525,7 @@ for(let i=0;i<180;i++){let x=Math.random()*1024,y=Math.random()*1024;stoneCtx.st
 const stoneTex=new THREE.CanvasTexture(stoneCanvas);stoneTex.wrapS=stoneTex.wrapT=THREE.RepeatWrapping;stoneTex.repeat.set(2,2);stoneTex.colorSpace=THREE.SRGBColorSpace;stoneTex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 const stoneRoughCanvas=document.createElement('canvas');stoneRoughCanvas.width=stoneRoughCanvas.height=512;const src=stoneRoughCanvas.getContext('2d'),roughPixels=src.createImageData(512,512);for(let i=0;i<roughPixels.data.length;i+=4){const v=55+Math.random()*190;roughPixels.data[i]=v;roughPixels.data[i+1]=v;roughPixels.data[i+2]=v;roughPixels.data[i+3]=255;}src.putImageData(roughPixels,0,0);const stoneRough=new THREE.CanvasTexture(stoneRoughCanvas);stoneRough.wrapS=stoneRough.wrapT=THREE.RepeatWrapping;stoneRough.repeat.set(3,3);
 const rockMat=new THREE.MeshPhysicalMaterial({map:stoneTex,roughnessMap:stoneRough,bumpMap:stoneRough,bumpScale:.24,color:0xb0b6aa,roughness:.72,metalness:.015,envMapIntensity:.72,clearcoat:.18,clearcoatRoughness:.22});
-const rockGeo=new THREE.DodecahedronGeometry(1,1),rockCount=isMobileVisual?155:320,rocks=new THREE.InstancedMesh(rockGeo,rockMat,rockCount),rockDummy=new THREE.Object3D(),rockTint=new THREE.Color();
+const rockGeo=new THREE.IcosahedronGeometry(1,2),rockCount=isMobileVisual?125:280,rocks=new THREE.InstancedMesh(rockGeo,rockMat,rockCount),rockDummy=new THREE.Object3D(),rockTint=new THREE.Color();
 for(let i=0;i<rockCount;i++){const a=Math.random()*Math.PI*2,r=7+Math.random()*72,x=Math.cos(a)*r,z=Math.sin(a)*r,sc=.12+Math.random()*.5;rockDummy.position.set(x,sc*.24,z);rockDummy.rotation.set(Math.random()*.35,Math.random()*Math.PI,Math.random()*.35);rockDummy.scale.set(sc*(.8+Math.random()),sc*(.35+Math.random()*.4),sc*(.7+Math.random()*.7));rockDummy.updateMatrix();rocks.setMatrixAt(i,rockDummy.matrix);rockTint.setHSL(.36+Math.random()*.06,.08+Math.random()*.12,.22+Math.random()*.15);rocks.setColorAt(i,rockTint);}
 rocks.instanceMatrix.needsUpdate=true;if(rocks.instanceColor)rocks.instanceColor.needsUpdate=true;rocks.castShadow=true;rocks.receiveShadow=true;scene.add(rocks);
 
@@ -605,7 +605,7 @@ const sun=new THREE.Mesh(new THREE.SphereGeometry(3,24,16),new THREE.MeshBasicMa
 
 // Localized volumetric fog banks: animated depth-softened scattering volumes around the outpost.
 const eclipseFogUniforms=[];
-const eclipseFogMat=()=>{const uniforms={uTime:{value:0},uTint:{value:new THREE.Color(0x8caeb6)},uDensity:{value:.24}};eclipseFogUniforms.push(uniforms);return new THREE.ShaderMaterial({uniforms,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.NormalBlending,vertexShader:`varying vec3 vLocal; varying vec3 vWorld; void main(){vLocal=position;vec4 wp=modelMatrix*vec4(position,1.0);vWorld=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,fragmentShader:`uniform float uTime;uniform vec3 uTint;uniform float uDensity;varying vec3 vLocal;varying vec3 vWorld;float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}void main(){float r=length(vLocal);float edge=1.0-smoothstep(.28,1.0,r);float n=hash(floor(vLocal*8.0+uTime*.18));float bands=.72+.28*sin(vLocal.y*13.0+uTime*.42+n*3.0);float alpha=edge*uDensity*bands*.62;if(alpha<.008)discard;gl_FragColor=vec4(uTint,alpha);}`});};
+const eclipseFogMat=()=>{const uniforms={uTime:{value:0},uTint:{value:new THREE.Color(0xc6a17c)},uDensity:{value:.24}};eclipseFogUniforms.push(uniforms);return new THREE.ShaderMaterial({uniforms,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.NormalBlending,vertexShader:`varying vec3 vLocal; varying vec3 vWorld; void main(){vLocal=position;vec4 wp=modelMatrix*vec4(position,1.0);vWorld=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,fragmentShader:`uniform float uTime;uniform vec3 uTint;uniform float uDensity;varying vec3 vLocal;varying vec3 vWorld;float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}void main(){float r=length(vLocal);float edge=1.0-smoothstep(.28,1.0,r);float n=hash(floor(vLocal*8.0+uTime*.18));float bands=.72+.28*sin(vLocal.y*13.0+uTime*.42+n*3.0);float heightFalloff=exp(-max(vWorld.y,0.0)*0.22);float alpha=edge*uDensity*bands*heightFalloff*.82;if(alpha<.008)discard;gl_FragColor=vec4(uTint,alpha);}`});};
 const eclipseFogVolumes=[];for(let i=0;i<5;i++){const fogMesh=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),eclipseFogMat());fogMesh.position.set(-15+i*7,.75+(i%2)*.45,-10-(i%3)*8);fogMesh.scale.set(7.5,2.2,5.5);fogMesh.renderOrder=3;scene.add(fogMesh);eclipseFogVolumes.push(fogMesh);}
 const player=new THREE.Group();scene.add(player);
 // Procedural cloth simulation: a pinned, wind-reactive PBR mantle follows the rigged trooper root.
