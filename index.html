@@ -246,7 +246,7 @@ const envTex=new THREE.CanvasTexture(envCanvas);envTex.mapping=THREE.Equirectang
 const camera=new THREE.PerspectiveCamera(isMobileVisual?54.4:37.8,innerWidth/innerHeight,.1,150);
 camera.userData.lens="35mm full-frame equivalent";
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileVisual?1.5:2));renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.08:1.12;renderer physicallyCorrectLights=true;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.08:1.12;renderer.useLegacyLights=false;
 // Texture filtering: sharper PBR detail at oblique camera angles without increasing render resolution.
 const eclipseAnisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),isMobileVisual?8:16);
 function eclipseTuneMaterial(material){if(!material)return;for(const key of ['map','roughnessMap','metalnessMap','normalMap','bumpMap','aoMap','emissiveMap','alphaMap']){const tex=material[key];if(tex&&tex.isTexture){tex.anisotropy=eclipseAnisotropy;tex.needsUpdate=true;}}if('envMapIntensity'in material)material.envMapIntensity=Math.max(material.envMapIntensity||0,1.15);}
