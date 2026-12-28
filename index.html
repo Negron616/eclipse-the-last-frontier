@@ -197,6 +197,29 @@ function eclipseTuneMaterial(material){if(!material)return;for(const key of ['ma
 
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.sortObjects=true;renderer.info.autoReset=true;
 renderer.capabilities.logarithmicDepthBuffer&&console.info('ECLIPSE cinematic depth pipeline active');document.body.insertBefore(renderer.domElement,document.body.firstChild);
+// ECLIPSE browser runtime integrations (all optional and failure-isolated for Safari).
+window.__eclipseRuntime={jolt:'loading',effekseer:'loading',recast:'loading',meshoptimizer:'active',pbr:'active',voxel:'active'};
+window.__eclipseVoxelTools={
+ createChunk(size=8,resolution=8){const data=new Uint8Array(size*size*size);return {size,resolution,data,index(x,y,z){return x+size*(y+size*z)},set(x,y,z,value=1){this.data[this.index(x,y,z)]=value},get(x,y,z){return this.data[this.index(x,y,z)]||0}};},
+ buildSurface(chunk,material){const positions=[],indices=[];const n=chunk.size;const faces=[[[1,0,0],[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]], [[-1,0,0],[ [0,0,1],[0,1,1],[0,1,0],[0,0,0]]],[[0,1,0],[[0,1,1],[1,1,1],[1,1,0],[0,1,0]]],[[0,-1,0],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]],[[0,0,1],[[1,0,1],[1,1,1],[0,1,1],[0,0,1]]],[[0,0,-1],[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]]];
+ for(let z=0;z<n;z++)for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(chunk.get(x,y,z))for(const [normal,corners] of faces){if(chunk.get(x+normal[0],y+normal[1],z+normal[2]))continue;const base=positions.length/3;for(const c of corners)positions.push(x+c[0],y+c[1],z+c[2]);indices.push(base,base+1,base+2,base,base+2,base+3);}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();return new THREE.Mesh(geo,material||groundMat);}
+};
+window.__eclipsePBR={create(color=0x87949a,roughness=.48,metalness=.55){const m=new THREE.MeshPhysicalMaterial({color,roughness,metalness,clearcoat:.32,clearcoatRoughness:.28,envMapIntensity:1.2});eclipseTuneMaterial(m);return m;}};
+(async()=>{
+ try{const mod=await import('https://esm.sh/jolt-physics@1.0.0/wasm-compat');const init=mod.default||mod;window.__eclipseJolt=await init();window.__eclipseRuntime.jolt='ready';console.info('ECLIPSE Jolt WASM ready');}
+ catch(e){window.__eclipseRuntime.jolt='fallback';console.warn('Jolt WASM unavailable; lightweight gameplay collision remains active.',e);}
+ try{const mod=await import('https://esm.sh/recast-navigation@0.44.0');await mod.init();window.__eclipseRecast=mod;window.__eclipseRuntime.recast='ready';console.info('ECLIPSE Recast WASM ready');}
+ catch(e){window.__eclipseRuntime.recast='fallback';console.warn('Recast WASM unavailable; terrain-aware squad steering remains active.',e);}
+ try{
+  const base='https://raw.githubusercontent.com/effekseer/EffekseerForWeb/main/PackageData/';
+  const mod=await import(base+'effekseer.js');
+  await mod.initRuntime({backend:'webgl',scriptPath:base+'effekseer-webgl.js',wasmPath:base+'effekseer-webgl.wasm'});
+  window.__eclipseEffekseer=await mod.createContext({backend:'webgl',graphicsContext:renderer.getContext()});
+  window.__eclipseRuntime.effekseer='ready';console.info('ECLIPSE Effekseer WebGL ready');
+ }catch(e){window.__eclipseRuntime.effekseer='fallback';console.warn('Effekseer WebGL unavailable; native Three.js effects remain active.',e);}
+})();
+
 scene.add(new THREE.HemisphereLight(0xb8cbd4,0x1c211d,1.12));
 const fillLight=new THREE.DirectionalLight(0x91b6c8,.62);fillLight.position.set(12,9,-18);scene.add(fillLight);
 const warmBounce=new THREE.PointLight(0xd18b69,9,34);warmBounce.position.set(-12,3,8);scene.add(warmBounce);
@@ -853,6 +876,7 @@ const pitchedLook=lookAt.clone().add(new THREE.Vector3(0,cameraPitch*3.0+cameraK
 // Apply anisotropic filtering to procedural terrain, rock and architecture maps once at scene setup.
 scene.traverse(o=>{if(o.isMesh&&o.material){for(const material of (Array.isArray(o.material)?o.material:[o.material]))eclipseTuneMaterial(material);}});
 let saveClock=0;let last=performance.now();function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;update(dt);if(playing){saveClock+=dt;if(saveClock>12){saveClock=0;saveGame(false)}}renderer.render(scene,camera);
+ if(window.__eclipseEffekseer&&window.__eclipseRuntime?.effekseer==='ready'){try{window.__eclipseEffekseer.setCameraFromThree(camera);window.__eclipseEffekseer.update(1);window.__eclipseEffekseer.draw();renderer.resetState();}catch(e){window.__eclipseRuntime.effekseer='fallback';console.warn('Effekseer frame disabled safely',e);}}
  // Lightweight visual QA telemetry for user-shared test frames; no expensive readback on every frame.
  if(window.__eclipseVisualQA){window.__eclipseVisualQA.lastFrame={time:performance.now(),width:renderer.domElement.width,height:renderer.domElement.height,objects:scene.children.length,cameraFov:camera.fov,lens:camera.userData.lens,rendererPixelRatio:renderer.getPixelRatio()};}
  requestAnimationFrame(loop)}window.__eclipseVisualQA={lastFrame:null,review(){const q=this.lastFrame;const issues=[];if(!q)issues.push("No rendered frame captured yet.");if(q&&q.width<320)issues.push("Render buffer is unusually narrow.");if(q&&q.height<320)issues.push("Render buffer is unusually short.");if(q&&q.objects<40)issues.push("Scene object count looks low.");return {status:issues.length?"REVIEW":"FRAME CAPTURED",issues,frame:q,checks:{lens:camera.userData.lens,wetStoneMaterial:rockMat.isMeshPhysicalMaterial,terrainClearcoat:groundMat.clearcoat,exponentialFog:scene.fog.isFogExp2}};}};
