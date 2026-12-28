@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.9.1"><title>ECLIPSE 4.9.1 — Top-edge Landscape HUD & Clean Runtime UI</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="5.0.0"><title>ECLIPSE 5.0.0 — Cinematic PBR Environment & High Fidelity World</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -88,7 +88,7 @@ body.hud-minimal #bottom .health { display:none !important; }
   #bottom { bottom: max(8px, env(safe-area-inset-bottom)); }
 }
 
-/* 4.9.1: keep utility buttons pinned to the very top in every landscape viewport. */
+/* 5.0.0: keep utility buttons pinned to the very top in every landscape viewport. */
 @media (orientation: landscape) {
   #quick {
     position: fixed !important;
@@ -115,7 +115,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 </head>
 <body>
 <div id="hud">
-<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 4.9.1 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
+<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 5.0.0 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
 <div id="objective" class="panel"><b>VESPER OUTPOST</b><br><span class="small">ESCUADRÓN ECLIPSE · Sobrevive junto a tu unidad.</span></div>
 <div id="runtimeStatus" class="panel" style="position:absolute;left:10px;bottom:78px;font-size:9px;line-height:1.5;z-index:4;max-width:180px">RUNTIME · <span id="runtimeJolt">JOLT…</span> · <span id="runtimeRecast">RECAST…</span> · <span id="runtimeFx">FX…</span></div><div id="message"></div><div id="missionToast" class="panel" style="display:none;position:absolute;left:50%;top:54%;transform:translateX(-50%);text-align:center;z-index:3"></div><div id="bossHud" class="panel"><b id="bossTitle">ABOMINATION</b><div class="bar"><div class="fill" id="bossBar"></div></div><span id="bossPhase">AMENAZA MAYOR</span></div><div id="miniWrap" class="panel"><canvas id="mini" width="120" height="120"></canvas><div class="small">MAPA VESPER</div></div><div id="stick"><div id="nub"></div></div>
 <div id="bottom"><div class="panel health">INTEGRIDAD <b id="hp">100</b>%<div class="bar"><div class="fill" id="hpbar"></div></div><div class="small" id="weapon">RIFLE MK.1 · 30/30</div><div class="small" id="levelInfo">NIVEL 1 · XP 0/150</div></div><div class="controls"><button id="ability">PODER</button><button id="dodge">ESQUIVA</button><button id="special">ESPECIAL</button><button id="melee">HOJA</button><button id="reload">RECARGA</button><button id="fire">FUEGO</button></div></div>
@@ -127,7 +127,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 <div class="actions"><button id="equipBlade">EQUIPAR HOJA</button><button id="upgrade">MEJORAR RIFLE · 50 CR / 2 NÚC</button></div>
 <div class="actions"><button id="craftArmor">ARMADURA · 80 CR / 2 NÚC</button><button id="craftMed">FABRICAR BOTIQUÍN · 35 CR</button></div><div class="actions"><button id="useMed">USAR BOTIQUÍN · +45 HP</button><button id="saveGame">GUARDAR PARTIDA</button></div><div class="actions"><button id="closeBag2">VOLVER</button></div>
 <p class="dim">Mejorar consume créditos y núcleos. El botín se recupera al derrotar enemigos.</p></div></div>
-<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 4.9.1</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.<br><small>3D Soldier: Sci-Fi Trooper by vinish.dev · CC BY 4.0</small></p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
+<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 5.0.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.<br><small>3D Soldier: Sci-Fi Trooper by vinish.dev · CC BY 4.0</small></p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
 <script>
 window.__eclipseModuleReady=false;
 window.addEventListener('error',function(e){
@@ -245,14 +245,14 @@ const envTex=new THREE.CanvasTexture(envCanvas);envTex.mapping=THREE.Equirectang
 // 35mm-equivalent cinematic lens framing; preserve mobile portrait composition.
 const camera=new THREE.PerspectiveCamera(isMobileVisual?54.4:37.8,innerWidth/innerHeight,.1,150);
 camera.userData.lens="35mm full-frame equivalent";
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileVisual?1.25:1.75));renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.04:1.09;
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileVisual?1.5:2));renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.08:1.12;renderer physicallyCorrectLights=true;
 // Texture filtering: sharper PBR detail at oblique camera angles without increasing render resolution.
-const eclipseAnisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),isMobileVisual?4:8);
+const eclipseAnisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),isMobileVisual?8:16);
 function eclipseTuneMaterial(material){if(!material)return;for(const key of ['map','roughnessMap','metalnessMap','normalMap','bumpMap','aoMap','emissiveMap','alphaMap']){const tex=material[key];if(tex&&tex.isTexture){tex.anisotropy=eclipseAnisotropy;tex.needsUpdate=true;}}if('envMapIntensity'in material)material.envMapIntensity=Math.max(material.envMapIntensity||0,1.15);}
 
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.sortObjects=true;renderer.info.autoReset=true;
-renderer.capabilities.logarithmicDepthBuffer&&console.info('ECLIPSE cinematic depth pipeline active');document.body.insertBefore(renderer.domElement,document.body.firstChild);
+const eclipsePMREM=new THREE.PMREMGenerator(renderer);eclipsePMREM.compileEquirectangularShader();const eclipseEnvironment=eclipsePMREM.fromEquirectangular(envTex);scene.environment=eclipseEnvironment.texture;envTex.dispose();eclipsePMREM.dispose();renderer.capabilities.logarithmicDepthBuffer&&console.info('ECLIPSE cinematic PBR reflection pipeline active');document.body.insertBefore(renderer.domElement,document.body.firstChild);
 // ECLIPSE browser runtime integrations (all optional and failure-isolated for Safari).
 window.__eclipseRuntime={jolt:'loading',effekseer:'loading',recast:'loading',meshoptimizer:'active',pbr:'active',voxel:'active'};
 window.__eclipsePhysics=null;window.__eclipseNavQuery=null;window.__eclipseNavMesh=null;window.__eclipseEffects={};window.__eclipseFxHandles=[];
@@ -296,14 +296,14 @@ const skyDome=new THREE.Mesh(new THREE.SphereGeometry(145,32,20),new THREE.MeshB
 scene.add(skyDome);
 const eclipseGlow=new THREE.PointLight(0x8c3545,65,95);eclipseGlow.position.set(18,25,-48);scene.add(eclipseGlow);
 
-const key=new THREE.DirectionalLight(0xffdfbd,2.45);key.position.set(-28,16,24);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?1536:2048,isMobileVisual?1536:2048);key.shadow.camera.left=-30;key.shadow.camera.right=30;key.shadow.camera.top=30;key.shadow.camera.bottom=-30;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?2.5:4;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
+const key=new THREE.DirectionalLight(0xffdfbd,2.45);key.position.set(-28,16,24);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?2048:3072,isMobileVisual?1536:2048);key.shadow.camera.left=-30;key.shadow.camera.right=30;key.shadow.camera.top=30;key.shadow.camera.bottom=-30;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?2.5:4;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
 const redLight=new THREE.PointLight(0xb53c48,35,28);redLight.position.set(10,5,-14);scene.add(redLight);
 // Procedural Vesper ground: layered mineral/moss texture, wet clear-coat and subtle terrain relief.
 // VESPER CINEMATIC SURFACE SET: high-resolution albedo, roughness and micro-normal style bump maps.
-const groundCanvas=document.createElement('canvas');groundCanvas.width=groundCanvas.height=isMobileVisual?768:1024;
+const groundCanvas=document.createElement('canvas');groundCanvas.width=groundCanvas.height=isMobileVisual?1024:1536;
 const gctx=groundCanvas.getContext('2d'),gs=groundCanvas.width;
 gctx.fillStyle='#242d2b';gctx.fillRect(0,0,gs,gs);
-for(let n=0;n<26000;n++){const x=Math.random()*gs,y=Math.random()*gs,r=.6+Math.random()*5;gctx.fillStyle=['rgba(105,124,99,.10)','rgba(8,16,18,.22)','rgba(142,119,83,.08)','rgba(62,82,77,.13)'][n%4];gctx.beginPath();gctx.ellipse(x,y,r*1.5,r*.65,Math.random()*Math.PI,0,Math.PI*2);gctx.fill();}
+for(let n=0;n<(isMobileVisual?36000:52000);n++){const x=Math.random()*gs,y=Math.random()*gs,r=.6+Math.random()*5;gctx.fillStyle=['rgba(105,124,99,.10)','rgba(8,16,18,.22)','rgba(142,119,83,.08)','rgba(62,82,77,.13)'][n%4];gctx.beginPath();gctx.ellipse(x,y,r*1.5,r*.65,Math.random()*Math.PI,0,Math.PI*2);gctx.fill();}
 for(let n=0;n<210;n++){const x=Math.random()*gs,y=Math.random()*gs;gctx.strokeStyle='rgba(3,8,10,.32)';gctx.lineWidth=.8+Math.random()*2;gctx.beginPath();gctx.moveTo(x,y);let px=x,py=y;for(let k=0;k<4;k++){px+=(Math.random()-.5)*40;py+=(Math.random()-.5)*40;gctx.lineTo(px,py)}gctx.stroke();}
 for(let n=0;n<34;n++){const x=Math.random()*gs,y=Math.random()*gs,r=10+Math.random()*34;const grad=gctx.createRadialGradient(x,y,1,x,y,r);grad.addColorStop(0,'rgba(96,120,116,.22)');grad.addColorStop(.7,'rgba(51,78,77,.13)');grad.addColorStop(1,'rgba(24,38,39,0)');gctx.fillStyle=grad;gctx.beginPath();gctx.arc(x,y,r,0,Math.PI*2);gctx.fill();}
 const groundTex=new THREE.CanvasTexture(groundCanvas);groundTex.wrapS=groundTex.wrapT=THREE.RepeatWrapping;groundTex.repeat.set(8,8);groundTex.colorSpace=THREE.SRGBColorSpace;groundTex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
@@ -425,26 +425,26 @@ const foregroundMistMat=new THREE.MeshBasicMaterial({color:0x9bb5b7,transparent:
 for(let i=0;i<4;i++){const mist=new THREE.Mesh(new THREE.PlaneGeometry(12,2.4),foregroundMistMat);mist.position.set((i-1.5)*3,1.2,-5-i*2.3);mist.rotation.x=-.12;foregroundRuin.add(mist);}
 // VESPER OPEN WORLD: broad terrain dressing, alien growth, wreckage and navigable landmarks.
 // Se conserva groundMat procedural definido arriba para el terreno.
-for(let i=0;i<115;i++){const a=Math.random()*Math.PI*2,r=9+Math.random()*75,x=Math.cos(a)*r,z=Math.sin(a)*r;const rockMat=new THREE.MeshPhysicalMaterial({color:[0x303a3b,0x41433e,0x202d32,0x4b5148][i%4],roughness:.88+Math.random()*.1,metalness:.015,bumpMap:bumpTex,bumpScale:.035});const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.45+Math.random()*1.5,1),rockMat);rock.position.set(x,.25,z);rock.scale.set(.8+Math.random()*.8,.45+Math.random()*.8,.8+Math.random()*.8);rock.rotation.set(Math.random(),Math.random()*6,Math.random());rock.castShadow=true;rock.receiveShadow=true;scene.add(rock)}
+for(let i=0;i<115;i++){const a=Math.random()*Math.PI*2,r=9+Math.random()*75,x=Math.cos(a)*r,z=Math.sin(a)*r;const rockMat=new THREE.MeshPhysicalMaterial({color:[0x303a3b,0x41433e,0x202d32,0x4b5148][i%4],roughness:.88+Math.random()*.1,metalness:.015,bumpMap:bumpTex,bumpScale:.035});const rock=new THREE.Mesh(new THREE.IcosahedronGeometry(.45+Math.random()*1.5,2),rockMat);rock.position.set(x,.25,z);rock.scale.set(.8+Math.random()*.8,.45+Math.random()*.8,.8+Math.random()*.8);rock.rotation.set(Math.random(),Math.random()*6,Math.random());rock.castShadow=true;rock.receiveShadow=true;scene.add(rock)}
 // Instanced alien grass and low ground cover: dense silhouette at low draw-call cost.
 const grassGroup=new THREE.Group();scene.add(grassGroup);
 const bladeGeo=new THREE.ConeGeometry(.055,.48,4);bladeGeo.translate(0,.24,0);
 const bladeMat=new THREE.MeshStandardMaterial({color:0x526b50,roughness:.94,side:THREE.DoubleSide});
-const bladeCount=isMobileVisual?420:980;const grassMesh=new THREE.InstancedMesh(bladeGeo,bladeMat,bladeCount);const grassDummy=new THREE.Object3D();
+const bladeCount=isMobileVisual?1250:2600;const grassMesh=new THREE.InstancedMesh(bladeGeo,bladeMat,bladeCount);const grassDummy=new THREE.Object3D();
 for(let i=0;i<bladeCount;i++){const a=Math.random()*Math.PI*2,r=7+Math.random()*72;grassDummy.position.set(Math.cos(a)*r,.02,Math.sin(a)*r);grassDummy.rotation.set((Math.random()-.5)*.22,Math.random()*Math.PI*2,(Math.random()-.5)*.22);const h=.55+Math.random()*.9;grassDummy.scale.set(.65+Math.random()*.7,h,.65+Math.random()*.7);grassDummy.updateMatrix();grassMesh.setMatrixAt(i,grassDummy.matrix);grassMesh.setColorAt(i,new THREE.Color([0x344a3b,0x52664a,0x6b7350,0x293d38][i%4]));}
 grassMesh.instanceMatrix.needsUpdate=true;grassMesh.castShadow=false;grassMesh.receiveShadow=false;grassGroup.add(grassMesh);
 const trunkMat=new THREE.MeshStandardMaterial({map:barkAlbedo,bumpMap:alloyRough,bumpScale:.12,color:0x8a8875,roughness:.94});
-const leafMat=new THREE.MeshPhysicalMaterial({color:0x536b55,roughness:.84,metalness:.01,side:THREE.DoubleSide,transmission:.16,thickness:.48,envMapIntensity:.72,clearcoat:.12,clearcoatRoughness:.5});
+const leafMat=new THREE.MeshPhysicalMaterial({color:0x536b55,roughness:.72,metalness:.01,side:THREE.DoubleSide,transmission:.16,thickness:.48,envMapIntensity:.72,clearcoat:.12,clearcoatRoughness:.5});
 const sporeMat=new THREE.MeshPhysicalMaterial({color:0x4c8d78,emissive:0x173e34,emissiveIntensity:.7,roughness:.72,side:THREE.DoubleSide,transmission:.12,thickness:.3});
 // VESPER NATURAL CANOPY PASS: irregular trunks, branching limbs and layered leaf masses.
 const foliageTrees=[];
-const treeCount=isMobileVisual?44:68;
-const trunkGeo=new THREE.CylinderGeometry(.18,.34,1,9,2);
-const branchGeo=new THREE.CylinderGeometry(.045,.095,1,7,1);
-const canopyGeo=new THREE.IcosahedronGeometry(1,1);
+const treeCount=isMobileVisual?58:92;
+const trunkGeo=new THREE.CylinderGeometry(.2,.38,1,14,3);
+const branchGeo=new THREE.CylinderGeometry(.04,.105,1,10,2);
+const canopyGeo=new THREE.SphereGeometry(1,18,14);
 const trunkInstances=new THREE.InstancedMesh(trunkGeo,trunkMat,treeCount);
-const branchInstances=new THREE.InstancedMesh(branchGeo,trunkMat,treeCount*5);
-const canopyInstances=new THREE.InstancedMesh(canopyGeo,leafMat,treeCount*11);
+const branchInstances=new THREE.InstancedMesh(branchGeo,trunkMat,treeCount*7);
+const canopyInstances=new THREE.InstancedMesh(canopyGeo,leafMat,treeCount*15);
 trunkInstances.castShadow=true;trunkInstances.receiveShadow=true;
 branchInstances.castShadow=true;canopyInstances.castShadow=false;canopyInstances.receiveShadow=false;
 const treeDummy=new THREE.Object3D(),treeColor=new THREE.Color();
@@ -453,16 +453,16 @@ for(let i=0;i<treeCount;i++){
  const a=Math.random()*Math.PI*2,r=13+Math.random()*68,x=Math.cos(a)*r,z=Math.sin(a)*r;
  const h=3.6+Math.random()*4.8,lean=(Math.random()-.5)*.55;
  treeDummy.position.set(x,h*.31,z);treeDummy.rotation.set(0,lean,0);treeDummy.scale.set(1,h*.62,1);treeDummy.updateMatrix();trunkInstances.setMatrixAt(i,treeDummy.matrix);
- for(let b=0;b<5;b++){
+ for(let b=0;b<7;b++){
   const angle=b*Math.PI*.4+Math.random()*.35, length=.85+Math.random()*.65, rise=.45+Math.random()*.45;
   const dir=new THREE.Vector3(Math.cos(angle)*length,rise,Math.sin(angle)*length);
   const mid=new THREE.Vector3(x+dir.x*.48,h*(.42+(b%2)*.09)+dir.y*.45,z+dir.z*.48);
   treeDummy.position.copy(mid);treeDummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());treeDummy.scale.set(.8,dir.length(),.8);treeDummy.updateMatrix();branchInstances.setMatrixAt(branchIndex++,treeDummy.matrix);
  }
- const crownCount=11;
+ const crownCount=15;
  for(let c=0;c<crownCount;c++){
-  const ring=c%4,angle=(c/4)*Math.PI*2+Math.random()*.45;
-  const spread=ring===0?.18:1.05+Math.random()*.45;
+  const ring=c%5,angle=(c/5)*Math.PI*2+Math.random()*.45;
+  const spread=ring===0?.12:1.0+Math.random()*.58;
   const px=x+Math.cos(angle)*spread, pz=z+Math.sin(angle)*spread;
   const py=h*(.58+(c%3)*.105)+(Math.random()-.5)*.48;
   treeDummy.position.set(px,py,pz);
