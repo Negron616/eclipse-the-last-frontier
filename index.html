@@ -207,7 +207,7 @@ window.__eclipseVoxelTools={
 };
 window.__eclipsePBR={create(color=0x87949a,roughness=.48,metalness=.55){const m=new THREE.MeshPhysicalMaterial({color,roughness,metalness,clearcoat:.32,clearcoatRoughness:.28,envMapIntensity:1.2});eclipseTuneMaterial(m);return m;}};
 (async()=>{
- try{const mod=await import('https://esm.sh/jolt-physics@1.0.0/wasm-compat');const init=mod.default||mod;window.__eclipseJolt=await init();window.__eclipseRuntime.jolt='ready';console.info('ECLIPSE Jolt WASM ready');}
+ try{const mod=await import('https://esm.sh/jolt-physics@1.1.2/wasm-compat');const init=mod.default||mod;window.__eclipseJolt=await init();window.__eclipseRuntime.jolt='ready';console.info('ECLIPSE Jolt WASM ready');}
  catch(e){window.__eclipseRuntime.jolt='fallback';console.warn('Jolt WASM unavailable; lightweight gameplay collision remains active.',e);}
  try{const mod=await import('https://esm.sh/recast-navigation@0.44.0');await mod.init();window.__eclipseRecast=mod;window.__eclipseRuntime.recast='ready';console.info('ECLIPSE Recast WASM ready');}
  catch(e){window.__eclipseRuntime.recast='fallback';console.warn('Recast WASM unavailable; terrain-aware squad steering remains active.',e);}
