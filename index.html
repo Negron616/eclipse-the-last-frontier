@@ -559,7 +559,40 @@ for(let i=0;i<(isMobileVisual?9:16);i++){
 }
 // abandoned research outpost and beacon pylons
 const buildingMat=mat(0x26343b,.65,.48),windowMat=new THREE.MeshStandardMaterial({color:0x77c6d2,emissive:0x245d68,emissiveIntensity:1.2});
-function makeOutpost(x,z,w,h,d){const b=new THREE.Group();b.position.set(x,0,z);box(b,w,h,d,buildingMat,0,h/2,0);box(b,w*.7,.16,d*1.04,mat(0x63737a,.75,.35),0,h+.08,0);for(let k=-1;k<=1;k++)box(b,.55,.5,.08,windowMat,k*w*.25,h*.68,-d/2-.05);box(b,w*.35,.65,.12,mat(0x121b20,.4,.6),0,.33,-d/2-.08);scene.add(b)}
+function makeOutpost(x,z,w,h,d){
+ const b=new THREE.Group();b.position.set(x,0,z);
+ const trim=mat(0x65777a,.78,.38),dark=mat(0x111b20,.62,.52),pipeMat=mat(0x84908b,.72,.4);
+ box(b,w,h,d,buildingMat,0,h/2,0);
+ box(b,w*.7,.16,d*1.04,trim,0,h+.08,0);
+ // Layered roof machinery, access housings and armored corner braces.
+ box(b,w*.42,.48,d*.38,dark,-w*.12,h+.38,0);
+ box(b,w*.22,.22,d*.22,trim,w*.25,h+.25,-d*.18);
+ for(let k=-1;k<=1;k++){
+  box(b,.55,.5,.08,windowMat,k*w*.25,h*.68,-d/2-.05);
+  box(b,.68,.07,.1,trim,k*w*.25,h*.68-.31,-d/2-.1);
+ }
+ box(b,w*.35,.65,.12,dark,0,.33,-d/2-.08);
+ // Exposed vertical service pipes and side-mounted conduit runs.
+ for(const side of [-1,1]){
+  const px=side*(w/2+.09);
+  const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,h*.78,8),pipeMat);
+  pipe.position.set(px,h*.42,-d*.22);pipe.castShadow=true;b.add(pipe);
+  box(b,.18,.18,d*.62,trim,side*(w/2+.12),h*.18,0);
+  box(b,.16,.16,.16,windowMat,side*(w/2+.12),h*.78,-d*.22);
+  for(let brace=0;brace<2;brace++){
+   const support=box(b,.13,h*.72,.13,dark,side*(w*.43),h*.36,(brace===0?-1:1)*d*.43);
+   support.rotation.z=side*.08;
+  }
+ }
+ // Industrial warning band and recessed foundation plinth.
+ box(b,w*.94,.12,.12,new THREE.MeshStandardMaterial({color:0xd29a52,emissive:0x4a2a0b,emissiveIntensity:.35}),0,.12,-d/2-.09);
+ box(b,w*1.08,.22,d*1.08,dark,0,.11,0);
+ // Small roof antenna with a cyan status beacon.
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(.035,.055,1.15,7),trim);
+ mast.position.set(w*.34,h+.72,d*.28);b.add(mast);
+ sphere(b,.12,windowMat,w*.34,h+1.32,d*.28);
+ scene.add(b);
+}
 makeOutpost(-24,-30,9,5,7);makeOutpost(34,-42,12,7,9);makeOutpost(-48,25,8,4,8);
 // Destructible relay tower: modular rigid chunks are released on a charged Eclipse impact.
 const destructibleTower=new THREE.Group();destructibleTower.position.set(23,0,-28);scene.add(destructibleTower);
