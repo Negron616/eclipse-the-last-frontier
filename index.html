@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.1.0"><title>ECLIPSE 4.1.0 — Vesper Industrial Ruins</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.2.0"><title>ECLIPSE 4.2.0 — Vesper Lost Facility</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -272,6 +272,36 @@ for(let i=0;i<12;i++){const x=-13+i*2.35;ruinBeam(x,5.55,-24,.08,.95,.08,rustSte
  ['assets/buildings/k-factory-pipe-large-long.glb',[8,7.9,-33],17,Math.PI/2],
  ['assets/buildings/k-city-industrial-chimney-large.glb',[23,0,-23],8,0]
  ];for(const [url,pos,targetWidth,yaw] of entries){try{const model=(await loader.loadAsync(ECLIPSE_ASSET_BASE+url)).scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),scale=targetWidth/Math.max(size.x,.001);model.scale.setScalar(scale);model.position.set(pos[0],pos[1]-bounds.min.y*scale,pos[2]);model.rotation.y=yaw;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){if(m.roughness!==undefined)m.roughness=Math.min(.82,Math.max(.34,m.roughness));if('envMapIntensity'in m)m.envMapIntensity=1.25;}}}});scene.add(model);}catch(e){console.warn('Industrial asset unavailable:',url,e);}}})();
+// FOREGROUND SETPIECE: bring the industrial ruin into the actual third-person camera frustum at spawn.
+const foregroundRuin=new THREE.Group();scene.add(foregroundRuin);
+const fgSteel=new THREE.MeshStandardMaterial({color:0x202a30,metalness:.82,roughness:.38});
+const fgRust=new THREE.MeshStandardMaterial({color:0x4b382d,metalness:.64,roughness:.56});
+const fgConcrete=new THREE.MeshStandardMaterial({color:0x41494a,metalness:.18,roughness:.91});
+const fgWindow=new THREE.MeshStandardMaterial({color:0x152a31,emissive:0x2a7783,emissiveIntensity:.7,metalness:.55,roughness:.28});
+function fgBox(x,y,z,w,h,d,m=fgSteel,rz=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.rotation.z=rz;o.castShadow=true;o.receiveShadow=true;foregroundRuin.add(o);return o;}
+function fgCylinder(x,y,z,r1,r2,h,m=fgRust,rot=0){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,12),m);o.position.set(x,y,z);o.rotation.z=rot;o.castShadow=true;o.receiveShadow=true;foregroundRuin.add(o);return o;}
+// Massive left refinery wall with exposed steel ribs and broken window bays.
+fgBox(-10,5.1,-8,1.1,10.2,17,fgConcrete);
+for(let z=-15;z<=-1;z+=3){fgBox(-9.35,5.1,z,.24,10.1,.32,fgRust);fgBox(-9.28,7.8,z,.2,.13,2.8,fgSteel);}
+for(let y of [2.2,4.7,7.2])for(let z of [-13,-9,-5,-1])fgBox(-9.36,y,z,.12,1.7,2.1,fgWindow);
+// Right-hand abandoned transit carriage, with continuous dark windows, doors and undercarriage.
+fgBox(8.4,2.65,-9,3.6,4.7,17,fgConcrete);
+fgBox(8.4,5.02,-9,3.75,.28,17,fgSteel);fgBox(8.4,.48,-9,3.9,.48,16.5,fgSteel);
+for(let z=-16;z<=-2;z+=2.45){fgBox(6.53,3.15,z,.08,1.7,1.85,fgWindow);fgBox(6.47,4.12,z,.1,.12,1.95,fgRust);}
+for(const z of [-14,-5]){fgBox(10.25,2.7,z,.08,3.4,.16,fgRust);fgBox(10.32,2.7,z,.08,3.2,.08,fgSteel);}
+for(const z of [-14,-5])for(const x of [7.1,9.7]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.22,12),fgSteel);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.55,z);foregroundRuin.add(wheel);}
+// Overhead broken gantry and catwalk cross the upper frame without blocking the player.
+fgBox(0,9.6,-10,22,.42,.7,fgSteel);fgBox(0,9.25,-10,21,.12,1.1,fgRust);
+for(const x of [-8,-4,0,4,8]){fgBox(x,8.5,-10,.16,1.8,.18,fgRust);fgBox(x,7.6,-10,.55,.12,.5,fgSteel);}
+fgBox(0,7.25,-11,17,.2,2.8,fgSteel);for(let x=-8;x<=8;x+=1.2)fgBox(x,7.38,-12.15,.055,.06,.08,fgRust);
+for(const x of [-7.5,7.5]){fgBox(x,5.2,-3,.42,10.4,.55,fgSteel);fgBox(x,10.35,-3,.9,.28,.8,fgRust);fgBox(x,5.5,-3,.13,8.7,.12,fgRust);}
+// Large pressure pipes, elbow joints and warning lamps.
+for(const x of [-6.9,-5.8,5.5]){fgCylinder(x,7.9,-7,.22,.22,14,fgRust,Math.PI/2);fgCylinder(x,7.9,-14,.3,.3,.65,fgSteel,Math.PI/2);fgCylinder(x,7.9,-1,.3,.3,.65,fgSteel,Math.PI/2);}
+for(let i=0;i<7;i++){const z=-15+i*2.1;fgBox(-8.9,1.3,z,.16,2.2,.18,fgRust);fgBox(-8.78,2.5,z,.12,.22,.42,fgWindow);}
+for(let i=0;i<9;i++){const vine=new THREE.Group();const x=-8.2+i*2.05,z=-11-(i%3)*1.4;const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,1.5+(i%4)*.42,5),new THREE.MeshStandardMaterial({color:0x334c39,roughness:1}));stem.position.y=-.8;vine.add(stem);for(let k=0;k<4;k++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.12,6,5),new THREE.MeshStandardMaterial({color:k%2?0x536a42:0x718052,roughness:.95}));leaf.scale.set(1.8,.45,.65);leaf.position.set((k%2?1:-1)*.13,-.3-k*.36,0);vine.add(leaf);}vine.position.set(x,10.9,z);foregroundRuin.add(vine);}
+for(const x of [-4.8,4.8]){const lamp=new THREE.PointLight(0xd49a5c,18,13);lamp.position.set(x,6.6,-6);foregroundRuin.add(lamp);const glow=new THREE.Mesh(new THREE.BoxGeometry(.42,.2,.3),new THREE.MeshBasicMaterial({color:0xffc078}));glow.position.copy(lamp.position);foregroundRuin.add(glow);}
+const foregroundMistMat=new THREE.MeshBasicMaterial({color:0x9bb5b7,transparent:true,opacity:.055,depthWrite:false});
+for(let i=0;i<4;i++){const mist=new THREE.Mesh(new THREE.PlaneGeometry(12,2.4),foregroundMistMat);mist.position.set((i-1.5)*3,1.2,-5-i*2.3);mist.rotation.x=-.12;foregroundRuin.add(mist);}
 // VESPER OPEN WORLD: broad terrain dressing, alien growth, wreckage and navigable landmarks.
 // Se conserva groundMat procedural definido arriba para el terreno.
 for(let i=0;i<115;i++){const a=Math.random()*Math.PI*2,r=9+Math.random()*75,x=Math.cos(a)*r,z=Math.sin(a)*r;const rockMat=new THREE.MeshPhysicalMaterial({color:[0x303a3b,0x41433e,0x202d32,0x4b5148][i%4],roughness:.88+Math.random()*.1,metalness:.015,bumpMap:bumpTex,bumpScale:.035});const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.45+Math.random()*1.5,1),rockMat);rock.position.set(x,.25,z);rock.scale.set(.8+Math.random()*.8,.45+Math.random()*.8,.8+Math.random()*.8);rock.rotation.set(Math.random(),Math.random()*6,Math.random());rock.castShadow=true;rock.receiveShadow=true;scene.add(rock)}
