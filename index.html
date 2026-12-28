@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.7.0"><title>ECLIPSE 4.7.0 — Vesper Terrain & Runtime Upgrade</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.8.0"><title>ECLIPSE 4.8.0 — Physics, Navigation & Combat FX</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -63,7 +63,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 </head>
 <body>
 <div id="hud">
-<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 4.7.0 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
+<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 4.8.0 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
 <div id="objective" class="panel"><b>VESPER OUTPOST</b><br><span class="small">ESCUADRÓN ECLIPSE · Sobrevive junto a tu unidad.</span></div>
 <div id="message"></div><div id="missionToast" class="panel" style="display:none;position:absolute;left:50%;top:54%;transform:translateX(-50%);text-align:center;z-index:3"></div><div id="bossHud" class="panel"><b id="bossTitle">ABOMINATION</b><div class="bar"><div class="fill" id="bossBar"></div></div><span id="bossPhase">AMENAZA MAYOR</span></div><div id="miniWrap" class="panel"><canvas id="mini" width="120" height="120"></canvas><div class="small">MAPA VESPER</div></div><div id="stick"><div id="nub"></div></div>
 <div id="bottom"><div class="panel health">INTEGRIDAD <b id="hp">100</b>%<div class="bar"><div class="fill" id="hpbar"></div></div><div class="small" id="weapon">RIFLE MK.1 · 30/30</div><div class="small" id="levelInfo">NIVEL 1 · XP 0/150</div></div><div class="controls"><button id="ability">PODER</button><button id="dodge">ESQUIVA</button><button id="special">ESPECIAL</button><button id="melee">HOJA</button><button id="reload">RECARGA</button><button id="fire">FUEGO</button></div></div>
@@ -75,7 +75,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 <div class="actions"><button id="equipBlade">EQUIPAR HOJA</button><button id="upgrade">MEJORAR RIFLE · 50 CR / 2 NÚC</button></div>
 <div class="actions"><button id="craftArmor">ARMADURA · 80 CR / 2 NÚC</button><button id="craftMed">FABRICAR BOTIQUÍN · 35 CR</button></div><div class="actions"><button id="useMed">USAR BOTIQUÍN · +45 HP</button><button id="saveGame">GUARDAR PARTIDA</button></div><div class="actions"><button id="closeBag2">VOLVER</button></div>
 <p class="dim">Mejorar consume créditos y núcleos. El botín se recupera al derrotar enemigos.</p></div></div>
-<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 4.7.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.<br><small>3D Soldier: Sci-Fi Trooper by vinish.dev · CC BY 4.0</small></p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
+<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 4.8.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.<br><small>3D Soldier: Sci-Fi Trooper by vinish.dev · CC BY 4.0</small></p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
 <script>
 window.__eclipseModuleReady=false;
 window.addEventListener('error',function(e){
@@ -199,6 +199,9 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;r
 renderer.capabilities.logarithmicDepthBuffer&&console.info('ECLIPSE cinematic depth pipeline active');document.body.insertBefore(renderer.domElement,document.body.firstChild);
 // ECLIPSE browser runtime integrations (all optional and failure-isolated for Safari).
 window.__eclipseRuntime={jolt:'loading',effekseer:'loading',recast:'loading',meshoptimizer:'active',pbr:'active',voxel:'active'};
+window.__eclipsePhysics=null;window.__eclipseNavQuery=null;window.__eclipseNavMesh=null;window.__eclipseEffects={};window.__eclipseFxHandles=[];
+function eclipsePlayFx(name,position){try{const fx=window.__eclipseEffects[name],ctx=window.__eclipseEffekseer;if(fx&&ctx){const h=ctx.play(fx,position.x,position.y,position.z);if(h)window.__eclipseFxHandles.push(h);return true;}}catch(e){console.warn('ECLIPSE FX play fallback',e);}return false;}
+
 window.__eclipseVoxelTools={
  createChunk(size=8,resolution=8){const data=new Uint8Array(size*size*size);return {size,resolution,data,index(x,y,z){return x+size*(y+size*z)},set(x,y,z,value=1){this.data[this.index(x,y,z)]=value},get(x,y,z){return this.data[this.index(x,y,z)]||0}};},
  buildSurface(chunk,material){const positions=[],indices=[];const n=chunk.size;const faces=[[[1,0,0],[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]], [[-1,0,0],[ [0,0,1],[0,1,1],[0,1,0],[0,0,0]]],[[0,1,0],[[0,1,1],[1,1,1],[1,1,0],[0,1,0]]],[[0,-1,0],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]],[[0,0,1],[[1,0,1],[1,1,1],[0,1,1],[0,0,1]]],[[0,0,-1],[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]]];
@@ -207,17 +210,27 @@ window.__eclipseVoxelTools={
 };
 window.__eclipsePBR={create(color=0x87949a,roughness=.48,metalness=.55){const m=new THREE.MeshPhysicalMaterial({color,roughness,metalness,clearcoat:.32,clearcoatRoughness:.28,envMapIntensity:1.2});eclipseTuneMaterial(m);return m;}};
 (async()=>{
- try{const mod=await import('https://esm.sh/jolt-physics@1.1.2/wasm-compat');const init=mod.default||mod;window.__eclipseJolt=await init();window.__eclipseRuntime.jolt='ready';console.info('ECLIPSE Jolt WASM ready');}
- catch(e){window.__eclipseRuntime.jolt='fallback';console.warn('Jolt WASM unavailable; lightweight gameplay collision remains active.',e);}
- try{const mod=await import('https://esm.sh/recast-navigation@0.44.0');await mod.init();window.__eclipseRecast=mod;window.__eclipseRuntime.recast='ready';console.info('ECLIPSE Recast WASM ready');}
- catch(e){window.__eclipseRuntime.recast='fallback';console.warn('Recast WASM unavailable; terrain-aware squad steering remains active.',e);}
+ try{
+  const mod=await import('https://esm.sh/jolt-physics@1.1.2/wasm-compat');const Jolt=await (mod.default||mod)();window.__eclipseJolt=Jolt;
+  const settings=new Jolt.JoltSettings();settings.mMaxWorkerThreads=1;
+  const objectFilter=new Jolt.ObjectLayerPairFilterTable(2);objectFilter.EnableCollision(0,1);objectFilter.EnableCollision(1,1);
+  const bp0=new Jolt.BroadPhaseLayer(0),bp1=new Jolt.BroadPhaseLayer(1),bp=new Jolt.BroadPhaseLayerInterfaceTable(2,2);bp.MapObjectToBroadPhaseLayer(0,bp0);bp.MapObjectToBroadPhaseLayer(1,bp1);
+  settings.mObjectLayerPairFilter=objectFilter;settings.mBroadPhaseLayerInterface=bp;settings.mObjectVsBroadPhaseLayerFilter=new Jolt.ObjectVsBroadPhaseLayerFilterTable(bp,2,objectFilter,2);
+  const world=new Jolt.JoltInterface(settings);Jolt.destroy(settings);const ps=world.GetPhysicsSystem(),bi=ps.GetBodyInterface();
+  const floorShape=new Jolt.BoxShape(new Jolt.Vec3(80,.5,80),.05,null),floorSettings=new Jolt.BodyCreationSettings(floorShape,new Jolt.RVec3(0,-.55,0),new Jolt.Quat(0,0,0,1),Jolt.EMotionType_Static,0),floorBody=bi.CreateBody(floorSettings);bi.AddBody(floorBody.GetID(),Jolt.EActivation_DontActivate);Jolt.destroy(floorSettings);
+  window.__eclipsePhysics={Jolt,world,system:ps,bodyInterface:bi,floor:floorBody,step(dt){world.Step(Math.min(.033,dt),1);}};window.__eclipseRuntime.jolt='ready';console.info('ECLIPSE Jolt world + static collision floor ready');
+ }catch(e){window.__eclipseRuntime.jolt='fallback';console.warn('Jolt physics world unavailable; gameplay collision fallback active.',e);}
+ try{
+  const mod=await import('https://esm.sh/recast-navigation@0.44.0');await mod.init();const gen=await import('https://esm.sh/recast-navigation@0.44.0/generators');window.__eclipseRecast={...mod,...gen};window.__eclipseRuntime.recast='ready';console.info('ECLIPSE Recast WASM + generator ready');
+ }catch(e){window.__eclipseRuntime.recast='fallback';console.warn('Recast WASM unavailable; terrain-aware squad steering remains active.',e);}
  try{
   const base='https://raw.githubusercontent.com/effekseer/EffekseerForWeb/main/PackageData/';
   const mod=await import(base+'effekseer.js');
   await mod.initRuntime({backend:'webgl',scriptPath:base+'effekseer-webgl.js',wasmPath:base+'effekseer-webgl.wasm'});
-  window.__eclipseEffekseer=await mod.createContext({backend:'webgl',graphicsContext:renderer.getContext()});
-  window.__eclipseRuntime.effekseer='ready';console.info('ECLIPSE Effekseer WebGL ready');
- }catch(e){window.__eclipseRuntime.effekseer='fallback';console.warn('Effekseer WebGL unavailable; native Three.js effects remain active.',e);}
+  const ctx=await mod.createContext({backend:'webgl',graphicsContext:renderer.getContext()});window.__eclipseEffekseer=ctx;
+  const laser=await ctx.loadEffect(base+'Resources/00_Basic/Laser01.efkefc');window.__eclipseEffects.laser=laser;
+  window.__eclipseRuntime.effekseer='ready';console.info('ECLIPSE Effekseer WebGL + Laser01 effect ready');
+ }catch(e){window.__eclipseRuntime.effekseer='fallback';console.warn('Effekseer WebGL/effect unavailable; native Three.js effects remain active.',e);}
 })();
 
 scene.add(new THREE.HemisphereLight(0xb8cbd4,0x1c211d,1.12));
@@ -265,6 +278,8 @@ const terrainGeo=new THREE.PlaneGeometry(160,160,isMobileVisual?112:160,isMobile
 for(let v=0;v<terrainPos.count;v++){const x=terrainPos.getX(v),z=terrainPos.getY(v);terrainPos.setZ(v,eclipseTerrainHeight(x,z));}
 terrainGeo.computeVertexNormals();
 const floor=new THREE.Mesh(terrainGeo,groundMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.05;floor.receiveShadow=true;scene.add(floor);
+// Build a compact Recast navmesh from VESPER's actual terrain triangles; one-time async work.
+(async()=>{try{const R=window.__eclipseRecast;if(!R?.generateSoloNavMesh)return;const src=terrainGeo.attributes.position,idx=terrainGeo.index;const positions=[],indices=[];for(let i=0;i<src.count;i++){positions.push(src.getX(i),src.getZ(i)-.05,-src.getY(i));}for(let i=0;i<idx.count;i++)indices.push(idx.getX(i));const cellSize=.65,cellHeight=.25,walkableRadiusWorld=.45,walkableClimbWorld=.7,walkableHeightWorld=1.8;const cfg={cellSize,cellHeight,walkableRadiusWorld,walkableRadiusVoxels:Math.ceil(walkableRadiusWorld/cellSize),walkableClimbWorld,walkableClimbVoxels:Math.ceil(walkableClimbWorld/cellHeight),walkableHeightWorld,walkableHeightVoxels:Math.ceil(walkableHeightWorld/cellHeight),walkableSlopeAngleDegrees:48,borderSize:4,minRegionArea:8,mergeRegionArea:20,maxSimplificationError:1.3,maxEdgeLength:12,maxVerticesPerPoly:6,detailSampleDistance:cellSize*6,detailSampleMaxError:cellHeight};const result=R.generateSoloNavMesh({positions,indices},cfg);if(!result.success||!result.navMesh)throw new Error('Recast no pudo construir el NavMesh');window.__eclipseNavMesh=result.navMesh;window.__eclipseNavQuery=new R.NavMeshQuery(result.navMesh);window.__eclipseRuntime.recast='ready';console.info('ECLIPSE Recast Vesper NavMesh generated');}catch(e){window.__eclipseRuntime.recast='fallback';console.warn('Recast NavMesh generation failed; terrain steering fallback active.',e);}})();
 // VESPER: ruined colony architecture, layered alloy pylons and fractured transit structures.
 // Authored-looking procedural PBR detail: worn alloy, ceramic paint and bark grain.
 function makeSurfaceTexture(kind){
@@ -780,14 +795,14 @@ function shoot(){
  const casing=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.12,6),new THREE.MeshStandardMaterial({color:0xc99a4d,metalness:.82,roughness:.28}));
  casing.position.copy(player.position).add(new THREE.Vector3(.42,1.85,-.62).applyAxisAngle(new THREE.Vector3(0,1,0),player.rotation.y));casing.rotation.set(Math.random(),Math.random(),Math.random());scene.add(casing);ejectedCasings.push({mesh:casing,vel:new THREE.Vector3(.9+Math.random()*.5,1.5+Math.random(),.3),life:1.1});
  const start=player.position.clone().add(new THREE.Vector3(.55,1.8,-.7));
- const end=e.g.position.clone().add(new THREE.Vector3(0,.8,0));
+ const end=e.g.position.clone().add(new THREE.Vector3(0,.8,0));eclipsePlayFx('laser',end);
  const dir=end.clone().sub(start).normalize();
  const beam=new THREE.Mesh(new THREE.CylinderGeometry(shotgun?.065:.025,shotgun?.065:.025,start.distanceTo(end),6),new THREE.MeshBasicMaterial({color:shotgun?0xffa45f:0xffd79a}));
  beam.position.copy(start).add(end).multiplyScalar(.5);beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);scene.add(beam);setTimeout(()=>scene.remove(beam),shotgun?130:75);
  e.hp-=shotgun?damage*3.4:damage;e.hitReact=1;e.hitDir.copy(e.g.position).sub(player.position).setY(0).normalize();
  if(e.hp<=0)killEnemy(e);
 }
-function melee(){if(!playing||slashCooldown>0)return;slashCooldown=equipped==='blade'?.38:.6;attackAnim=.48;let e=nearest();if(e&&e.g.position.distanceTo(player.position)<(equipped==='blade'?3.8:3.1)){e.hp-=equipped==='blade'?5:2;e.hitReact=1;e.hitDir.copy(e.g.position).sub(player.position).setY(0).normalize();if(e.hp<=0)killEnemy(e);say(equipped==='blade'?'CORTE DE ENERGÍA':'GOLPE');}}
+function melee(){if(!playing||slashCooldown>0)return;slashCooldown=equipped==='blade'?.38:.6;attackAnim=.48;let e=nearest();if(e&&e.g.position.distanceTo(player.position)<(equipped==='blade'?3.8:3.1)){eclipsePlayFx('laser',e.g.position.clone().add(new THREE.Vector3(0,1,0)));e.hp-=equipped==='blade'?5:2;e.hitReact=1;e.hitDir.copy(e.g.position).sub(player.position).setY(0).normalize();if(e.hp<=0)killEnemy(e);say(equipped==='blade'?'CORTE DE ENERGÍA':'GOLPE');}}
 function reload(){
  if(!playing||reloadTime>0)return;
  if(equipped==='shotgun'){
@@ -876,6 +891,7 @@ const pitchedLook=lookAt.clone().add(new THREE.Vector3(0,cameraPitch*3.0+cameraK
 // Apply anisotropic filtering to procedural terrain, rock and architecture maps once at scene setup.
 scene.traverse(o=>{if(o.isMesh&&o.material){for(const material of (Array.isArray(o.material)?o.material:[o.material]))eclipseTuneMaterial(material);}});
 let saveClock=0;let last=performance.now();function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;update(dt);if(playing){saveClock+=dt;if(saveClock>12){saveClock=0;saveGame(false)}}renderer.render(scene,camera);
+ if(window.__eclipsePhysics&&window.__eclipseRuntime?.jolt==='ready'){try{window.__eclipsePhysics.step(dt);}catch(e){window.__eclipseRuntime.jolt='fallback';console.warn('Jolt step disabled safely',e);}}
  if(window.__eclipseEffekseer&&window.__eclipseRuntime?.effekseer==='ready'){try{window.__eclipseEffekseer.setCameraFromThree(camera);window.__eclipseEffekseer.update(1);window.__eclipseEffekseer.draw();renderer.resetState();}catch(e){window.__eclipseRuntime.effekseer='fallback';console.warn('Effekseer frame disabled safely',e);}}
  // Lightweight visual QA telemetry for user-shared test frames; no expensive readback on every frame.
  if(window.__eclipseVisualQA){window.__eclipseVisualQA.lastFrame={time:performance.now(),width:renderer.domElement.width,height:renderer.domElement.height,objects:scene.children.length,cameraFov:camera.fov,lens:camera.userData.lens,rendererPixelRatio:renderer.getPixelRatio()};}
