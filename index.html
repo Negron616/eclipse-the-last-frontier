@@ -245,7 +245,7 @@ const envTex=new THREE.CanvasTexture(envCanvas);envTex.mapping=THREE.Equirectang
 // 35mm-equivalent cinematic lens framing; preserve mobile portrait composition.
 const camera=new THREE.PerspectiveCamera(isMobileVisual?54.4:37.8,innerWidth/innerHeight,.1,150);
 camera.userData.lens="35mm full-frame equivalent";
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileVisual?1.5:2));renderer.setSize(innerWidth,innerHeight);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileVisual?1.6:2));renderer.setSize(innerWidth,innerHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.08:1.12;renderer.useLegacyLights=false;
 // Texture filtering: sharper PBR detail at oblique camera angles without increasing render resolution.
 const eclipseAnisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),isMobileVisual?8:16);
@@ -302,18 +302,18 @@ const key=new THREE.DirectionalLight(0xffdfbd,2.45);key.position.set(-28,16,24);
 const redLight=new THREE.PointLight(0xb53c48,35,28);redLight.position.set(10,5,-14);scene.add(redLight);
 // Procedural Vesper ground: layered mineral/moss texture, wet clear-coat and subtle terrain relief.
 // VESPER CINEMATIC SURFACE SET: high-resolution albedo, roughness and micro-normal style bump maps.
-const groundCanvas=document.createElement('canvas');groundCanvas.width=groundCanvas.height=isMobileVisual?1024:1536;
+const groundCanvas=document.createElement('canvas');groundCanvas.width=groundCanvas.height=isMobileVisual?1280:2048;
 const gctx=groundCanvas.getContext('2d'),gs=groundCanvas.width;
 gctx.fillStyle='#242d2b';gctx.fillRect(0,0,gs,gs);
 for(let n=0;n<(isMobileVisual?36000:52000);n++){const x=Math.random()*gs,y=Math.random()*gs,r=.6+Math.random()*5;gctx.fillStyle=['rgba(105,124,99,.10)','rgba(8,16,18,.22)','rgba(142,119,83,.08)','rgba(62,82,77,.13)'][n%4];gctx.beginPath();gctx.ellipse(x,y,r*1.5,r*.65,Math.random()*Math.PI,0,Math.PI*2);gctx.fill();}
 for(let n=0;n<210;n++){const x=Math.random()*gs,y=Math.random()*gs;gctx.strokeStyle='rgba(3,8,10,.32)';gctx.lineWidth=.8+Math.random()*2;gctx.beginPath();gctx.moveTo(x,y);let px=x,py=y;for(let k=0;k<4;k++){px+=(Math.random()-.5)*40;py+=(Math.random()-.5)*40;gctx.lineTo(px,py)}gctx.stroke();}
 for(let n=0;n<34;n++){const x=Math.random()*gs,y=Math.random()*gs,r=10+Math.random()*34;const grad=gctx.createRadialGradient(x,y,1,x,y,r);grad.addColorStop(0,'rgba(96,120,116,.22)');grad.addColorStop(.7,'rgba(51,78,77,.13)');grad.addColorStop(1,'rgba(24,38,39,0)');gctx.fillStyle=grad;gctx.beginPath();gctx.arc(x,y,r,0,Math.PI*2);gctx.fill();}
-const groundTex=new THREE.CanvasTexture(groundCanvas);groundTex.wrapS=groundTex.wrapT=THREE.RepeatWrapping;groundTex.repeat.set(8,8);groundTex.colorSpace=THREE.SRGBColorSpace;groundTex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+const groundTex=new THREE.CanvasTexture(groundCanvas);groundTex.wrapS=groundTex.wrapT=THREE.RepeatWrapping;groundTex.repeat.set(8,8);groundTex.colorSpace=THREE.SRGBColorSpace;groundTex.anisotropy=Math.min(isMobileVisual?10:16,renderer.capabilities.getMaxAnisotropy());
 const detailCanvas=document.createElement('canvas');detailCanvas.width=detailCanvas.height=512;const dctx=detailCanvas.getContext('2d');const detail=dctx.createImageData(512,512);
 for(let y=0;y<512;y++)for(let x=0;x<512;x++){const p=(y*512+x)*4,n=90+Math.random()*150;detail.data[p]=n;detail.data[p+1]=n;detail.data[p+2]=n;detail.data[p+3]=255;}dctx.putImageData(detail,0,0);
 const roughTex=new THREE.CanvasTexture(detailCanvas);roughTex.wrapS=roughTex.wrapT=THREE.RepeatWrapping;roughTex.repeat.set(10,10);
 const bumpTex=new THREE.CanvasTexture(detailCanvas);bumpTex.wrapS=bumpTex.wrapT=THREE.RepeatWrapping;bumpTex.repeat.set(14,14);
-const groundMat=new THREE.MeshPhysicalMaterial({map:groundTex,roughnessMap:roughTex,bumpMap:bumpTex,bumpScale:.19,color:0xc6cec0,roughness:.76,metalness:.025,envMapIntensity:.82,clearcoat:.38,clearcoatRoughness:.2});
+const groundMat=new THREE.MeshPhysicalMaterial({map:groundTex,roughnessMap:roughTex,bumpMap:bumpTex,bumpScale:.22,color:0xc6cec0,roughness:.73,metalness:.025,envMapIntensity:.9,clearcoat:.42,clearcoatRoughness:.2});
 // FastNoise-style lightweight fractal terrain field (deterministic, allocation-free, mobile-safe).
 function eclipseHashNoise(x,z){const n=Math.sin(x*127.1+z*311.7)*43758.5453;return (n-Math.floor(n))*2-1;}
 function eclipseSmoothNoise(x,z){const ix=Math.floor(x),iz=Math.floor(z),fx=x-ix,fz=z-iz,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);const a=eclipseHashNoise(ix,iz),b=eclipseHashNoise(ix+1,iz),c=eclipseHashNoise(ix,iz+1),d=eclipseHashNoise(ix+1,iz+1);return THREE.MathUtils.lerp(THREE.MathUtils.lerp(a,b,u),THREE.MathUtils.lerp(c,d,u),v);}
@@ -332,7 +332,7 @@ function eclipseGroundY(x,z){return eclipseTerrainHeight(x,z)-.05;}
 function eclipseCanTraverse(x,z){return Math.abs(eclipseTerrainHeight(x,z)-eclipseTerrainHeight(x+.65,z))<.48&&Math.abs(eclipseTerrainHeight(x,z)-eclipseTerrainHeight(x,z+.65))<.48;}
 function eclipseResolveGround(object){const y=eclipseGroundY(object.position.x,object.position.z);if(object.position.y<y)object.position.y=y;return y;}
 
-const terrainGeo=new THREE.PlaneGeometry(160,160,isMobileVisual?112:160,isMobileVisual?112:160);const terrainPos=terrainGeo.attributes.position;
+const terrainGeo=new THREE.PlaneGeometry(160,160,isMobileVisual?128:192,isMobileVisual?128:192);const terrainPos=terrainGeo.attributes.position;
 for(let v=0;v<terrainPos.count;v++){const x=terrainPos.getX(v),z=terrainPos.getY(v);terrainPos.setZ(v,eclipseTerrainHeight(x,z));}
 terrainGeo.computeVertexNormals();
 const floor=new THREE.Mesh(terrainGeo,groundMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.05;floor.receiveShadow=true;scene.add(floor);
