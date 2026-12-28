@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="5.0.0"><title>ECLIPSE 5.0.0 — Cinematic PBR Environment & High Fidelity World</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="5.1.0"><title>ECLIPSE 5.1.0 — Cloth Simulation · Volumetric Atmosphere · Planar Reflections</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -88,7 +88,7 @@ body.hud-minimal #bottom .health { display:none !important; }
   #bottom { bottom: max(8px, env(safe-area-inset-bottom)); }
 }
 
-/* 5.0.0: keep utility buttons pinned to the very top in every landscape viewport. */
+/* 5.1.0: keep utility buttons pinned to the very top in every landscape viewport. */
 @media (orientation: landscape) {
   #quick {
     position: fixed !important;
@@ -115,7 +115,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 </head>
 <body>
 <div id="hud">
-<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 5.0.0 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
+<div class="top"><div class="panel"><div class="brand">ECLIPSE <span class="red">/</span> AWAKENING</div><div class="sub">THE LAST FRONTIER · VERSION 5.1.0 · FRONTIER WAR</div></div><div class="panel stats">CLASE <b id="className">ASSAULT</b><br>ESCUADRÓN <b>3/3</b><br>AMENAZAS <b id="count">0</b> · BAJAS <b id="kills">0</b></div></div>
 <div id="objective" class="panel"><b>VESPER OUTPOST</b><br><span class="small">ESCUADRÓN ECLIPSE · Sobrevive junto a tu unidad.</span></div>
 <div id="runtimeStatus" class="panel" style="position:absolute;left:10px;bottom:78px;font-size:9px;line-height:1.5;z-index:4;max-width:180px">RUNTIME · <span id="runtimeJolt">JOLT…</span> · <span id="runtimeRecast">RECAST…</span> · <span id="runtimeFx">FX…</span></div><div id="message"></div><div id="missionToast" class="panel" style="display:none;position:absolute;left:50%;top:54%;transform:translateX(-50%);text-align:center;z-index:3"></div><div id="bossHud" class="panel"><b id="bossTitle">ABOMINATION</b><div class="bar"><div class="fill" id="bossBar"></div></div><span id="bossPhase">AMENAZA MAYOR</span></div><div id="miniWrap" class="panel"><canvas id="mini" width="120" height="120"></canvas><div class="small">MAPA VESPER</div></div><div id="stick"><div id="nub"></div></div>
 <div id="bottom"><div class="panel health">INTEGRIDAD <b id="hp">100</b>%<div class="bar"><div class="fill" id="hpbar"></div></div><div class="small" id="weapon">RIFLE MK.1 · 30/30</div><div class="small" id="levelInfo">NIVEL 1 · XP 0/150</div></div><div class="controls"><button id="ability">PODER</button><button id="dodge">ESQUIVA</button><button id="special">ESPECIAL</button><button id="melee">HOJA</button><button id="reload">RECARGA</button><button id="fire">FUEGO</button></div></div>
@@ -127,7 +127,7 @@ body.hud-minimal #bottom .health { display:none !important; }
 <div class="actions"><button id="equipBlade">EQUIPAR HOJA</button><button id="upgrade">MEJORAR RIFLE · 50 CR / 2 NÚC</button></div>
 <div class="actions"><button id="craftArmor">ARMADURA · 80 CR / 2 NÚC</button><button id="craftMed">FABRICAR BOTIQUÍN · 35 CR</button></div><div class="actions"><button id="useMed">USAR BOTIQUÍN · +45 HP</button><button id="saveGame">GUARDAR PARTIDA</button></div><div class="actions"><button id="closeBag2">VOLVER</button></div>
 <p class="dim">Mejorar consume créditos y núcleos. El botín se recupera al derrotar enemigos.</p></div></div>
-<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 5.0.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.<br><small>3D Soldier: Sci-Fi Trooper by vinish.dev · CC BY 4.0</small></p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
+<div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 5.1.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.<br><small>3D Soldier: Sci-Fi Trooper by vinish.dev · CC BY 4.0</small></p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
 <script>
 window.__eclipseModuleReady=false;
 window.addEventListener('error',function(e){
@@ -253,6 +253,8 @@ function eclipseTuneMaterial(material){if(!material)return;for(const key of ['ma
 
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.sortObjects=true;renderer.info.autoReset=true;
 const eclipsePMREM=new THREE.PMREMGenerator(renderer);eclipsePMREM.compileEquirectangularShader();const eclipseEnvironment=eclipsePMREM.fromEquirectangular(envTex);scene.environment=eclipseEnvironment.texture;envTex.dispose();eclipsePMREM.dispose();renderer.capabilities.logarithmicDepthBuffer&&console.info('ECLIPSE cinematic PBR reflection pipeline active');document.body.insertBefore(renderer.domElement,document.body.firstChild);
+// Real planar mirror reflection for a shallow wet apron in front of the refinery.
+(async()=>{try{const {Reflector}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/objects/Reflector.js');const waterGeo=new THREE.PlaneGeometry(15,10);const water=new Reflector(waterGeo,{clipBias:.002,textureWidth:Math.min(1536,renderer.domElement.width),textureHeight:Math.min(1536,renderer.domElement.height),color:0x46545b, multisample:0});water.rotation.x=-Math.PI/2;water.position.set(1,.035,-12);water.material.transparent=true;water.material.opacity=.62;water.material.depthWrite=false;water.renderOrder=1;scene.add(water);window.__eclipsePlanarReflection='active';console.info('ECLIPSE planar water reflection active');}catch(e){window.__eclipsePlanarReflection='pbr-fallback';console.warn('Planar reflection unavailable; wet PBR surface remains active.',e);}})();
 // ECLIPSE browser runtime integrations (all optional and failure-isolated for Safari).
 window.__eclipseRuntime={jolt:'loading',effekseer:'loading',recast:'loading',meshoptimizer:'active',pbr:'active',voxel:'active'};
 window.__eclipsePhysics=null;window.__eclipseNavQuery=null;window.__eclipseNavMesh=null;window.__eclipseEffects={};window.__eclipseFxHandles=[];
@@ -351,7 +353,8 @@ const alloyRough=makeSurfaceTexture('rough');alloyRough.colorSpace=THREE.NoColor
 
 const ruinMetal=new THREE.MeshPhysicalMaterial({map:alloyAlbedo,roughnessMap:alloyRough,bumpMap:alloyRough,bumpScale:.045,color:0x9aa8aa,metalness:.78,roughness:.48,envMapIntensity:1.35,clearcoat:.34,clearcoatRoughness:.25});
 const ruinEdge=new THREE.MeshPhysicalMaterial({map:alloyAlbedo,roughnessMap:alloyRough,bumpMap:alloyRough,bumpScale:.025,color:0x9eaaad,metalness:.82,roughness:.34,envMapIntensity:1.4,clearcoat:.28});
-const ruinGlow=new THREE.MeshStandardMaterial({color:0x6fc6c7,emissive:0x1b6669,emissiveIntensity:1.15});
+const beaconCanvas=document.createElement('canvas');beaconCanvas.width=beaconCanvas.height=128;const beaconCtx=beaconCanvas.getContext('2d');beaconCtx.fillStyle='#06191d';beaconCtx.fillRect(0,0,128,128);const beaconGrad=beaconCtx.createRadialGradient(64,64,4,64,64,62);beaconGrad.addColorStop(0,'#bfffff');beaconGrad.addColorStop(.22,'#39e9ee');beaconGrad.addColorStop(.58,'#087b86');beaconGrad.addColorStop(1,'#001015');beaconCtx.fillStyle=beaconGrad;beaconCtx.fillRect(0,0,128,128);const beaconEmissiveMap=new THREE.CanvasTexture(beaconCanvas);beaconEmissiveMap.colorSpace=THREE.SRGBColorSpace;beaconEmissiveMap.anisotropy=eclipseAnisotropy;
+const ruinGlow=new THREE.MeshStandardMaterial({color:0x6fc6c7,emissive:0xffffff,emissiveMap:beaconEmissiveMap,emissiveIntensity:1.7,roughness:.32,metalness:.18});
 const ruinCount=isMobileVisual?10:18;
 for(let i=0;i<ruinCount;i++){
  const a=Math.random()*Math.PI*2,r=23+Math.random()*42,x=Math.cos(a)*r,z=Math.sin(a)*r,h=3.2+Math.random()*6.5;
@@ -593,7 +596,22 @@ const sun=new THREE.Mesh(new THREE.SphereGeometry(3,24,16),new THREE.MeshBasicMa
 
 
 
+// Localized volumetric fog banks: animated depth-softened scattering volumes around the outpost.
+const eclipseFogUniforms=[];
+const eclipseFogMat=()=>{const uniforms={uTime:{value:0},uTint:{value:new THREE.Color(0x8caeb6)},uDensity:{value:.24}};eclipseFogUniforms.push(uniforms);return new THREE.ShaderMaterial({uniforms,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.NormalBlending,vertexShader:`varying vec3 vLocal; varying vec3 vWorld; void main(){vLocal=position;vec4 wp=modelMatrix*vec4(position,1.0);vWorld=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,fragmentShader:`uniform float uTime;uniform vec3 uTint;uniform float uDensity;varying vec3 vLocal;varying vec3 vWorld;float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}void main(){float r=length(vLocal);float edge=1.0-smoothstep(.28,1.0,r);float n=hash(floor(vLocal*8.0+uTime*.18));float bands=.72+.28*sin(vLocal.y*13.0+uTime*.42+n*3.0);float alpha=edge*uDensity*bands*.62;if(alpha<.008)discard;gl_FragColor=vec4(uTint,alpha);}`});};
+const eclipseFogVolumes=[];for(let i=0;i<5;i++){const fogMesh=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),eclipseFogMat());fogMesh.position.set(-15+i*7,.75+(i%2)*.45,-10-(i%3)*8);fogMesh.scale.set(7.5,2.2,5.5);fogMesh.renderOrder=3;scene.add(fogMesh);eclipseFogVolumes.push(fogMesh);}
 const player=new THREE.Group();scene.add(player);
+// Procedural cloth simulation: a pinned, wind-reactive PBR mantle follows the rigged trooper root.
+const clothCols=9,clothRows=13,clothPositions=new Float32Array((clothCols+1)*(clothRows+1)*3),clothBase=[];
+for(let y=0;y<=clothRows;y++)for(let x=0;x<=clothCols;x++){const u=x/clothCols,v=y/clothRows;clothBase.push({u,v});const k=(y*(clothCols+1)+x)*3;clothPositions[k]=(u-.5)*.92;clothPositions[k+1]=1.72-v*1.42;clothPositions[k+2]=.22+v*.38;}
+const clothIndices=[];for(let y=0;y<clothRows;y++)for(let x=0;x<clothCols;x++){const a=y*(clothCols+1)+x,b=a+1,c=a+clothCols+1,d=c+1;clothIndices.push(a,c,b,b,c,d);}
+const clothGeo=new THREE.BufferGeometry();clothGeo.setAttribute('position',new THREE.BufferAttribute(clothPositions,3).setUsage(THREE.DynamicDrawUsage));clothGeo.setIndex(clothIndices);clothGeo.computeVertexNormals();
+const clothCanvas=document.createElement('canvas');clothCanvas.width=clothCanvas.height=256;const clothCtx=clothCanvas.getContext('2d');clothCtx.fillStyle='#202a31';clothCtx.fillRect(0,0,256,256);for(let i=0;i<4200;i++){clothCtx.fillStyle=i%3?'rgba(150,175,183,.055)':'rgba(0,0,0,.12)';clothCtx.fillRect(Math.random()*256,Math.random()*256,1,2+Math.random()*8);}clothCtx.fillStyle='#8b3942';clothCtx.fillRect(0,0,256,9);clothCtx.fillRect(0,244,256,12);
+const clothTex=new THREE.CanvasTexture(clothCanvas);clothTex.colorSpace=THREE.SRGBColorSpace;clothTex.anisotropy=eclipseAnisotropy;
+const clothMat=new THREE.MeshPhysicalMaterial({map:clothTex,color:0xc5cbd0,roughness:.82,metalness:.02,side:THREE.DoubleSide,clearcoat:.08});
+const playerCape=new THREE.Mesh(clothGeo,clothMat);playerCape.name='ECLIPSE_PROCEDURAL_CLOTH_MANTLE';playerCape.frustumCulled=false;playerCape.castShadow=true;playerCape.receiveShadow=true;player.add(playerCape);
+function eclipseSimulateCape(time,speed){const a=clothGeo.attributes.position;for(let i=0;i<clothBase.length;i++){const p=clothBase[i],k=i*3,v=p.v,u=p.u;const wave=Math.sin(time*3.1-v*5.8+u*2.4)*(.035+speed*.09);const gust=Math.sin(time*1.17+v*3.2)*v*.12;a.array[k]=(u-.5)*(.92+v*.12)+wave*.42;a.array[k+1]=1.72-v*1.42+Math.sin(time*2.2+u*4)*v*.035;a.array[k+2]=.22+v*.38+gust+Math.abs(u-.5)*v*.12;}a.needsUpdate=true;clothGeo.computeVertexNormals();}
+
 // Real-time contact shadow anchors the trooper to the terrain and softens the floating-model look.
 const contactCanvas=document.createElement('canvas');contactCanvas.width=contactCanvas.height=128;
 const contactCtx=contactCanvas.getContext('2d'),contactGrad=contactCtx.createRadialGradient(64,64,5,64,64,62);
@@ -882,7 +900,7 @@ function closeBag(){$('inventory').style.display='none';playing=true;last=perfor
 $('inventory').addEventListener('pointerdown',e=>{if(e.target===$('inventory'))closeBag()});$('inventory').querySelector('.modal').addEventListener('pointerdown',e=>e.stopPropagation());
 function craft(){if(credits<50||cores<2){say('REQUIERE 50 CRÉDITOS + 2 NÚCLEOS');return}credits-=50;cores-=2;weaponLevel++;damage+=.35;maxAmmo+=5;ammo=maxAmmo;gun.scale.z=1+weaponLevel*.12;gun.material.emissive=new THREE.Color(0x143d49);gun.material.emissiveIntensity=.25*weaponLevel;$('resources').textContent=credits+' CR · '+cores+' NÚC';say('RIFLE MEJORADO · MK.'+weaponLevel);refreshInventory();saveGame(false)}
 
-function update(dt){visualClock.time+=dt;
+function update(dt){visualClock.time+=dt;eclipseSimulateCape(visualClock.time,Math.min(1,Math.abs(speedBlend||0)));for(const fu of eclipseFogUniforms)fu.uTime.value=visualClock.time;
  if(chargeActive&&playing){chargeFrames--;if(chargeFrames<=0)releaseEclipse();}
  if(hitStopFrames>0){hitStopFrames--;return;}
  for(let i=ejectedCasings.length-1;i>=0;i--){const c=ejectedCasings[i];c.life-=dt;c.vel.y-=8*dt;c.mesh.position.addScaledVector(c.vel,dt);c.mesh.rotation.x+=dt*9;c.mesh.rotation.z+=dt*6;if(c.life<=0){scene.remove(c.mesh);ejectedCasings.splice(i,1);}}
