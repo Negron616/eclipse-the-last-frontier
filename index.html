@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.0.0"><title>ECLIPSE 4.0.0 — Rigged Soldier</title>
+<meta name="theme-color" content="#080d13"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="release" content="4.1.0"><title>ECLIPSE 4.1.0 — Vesper Industrial Ruins</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#edf2f6;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.panel{background:#071019d9;border:1px solid #637b8966;border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);box-shadow:0 5px 20px #0008}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}.brand{font-weight:900;letter-spacing:.16em}.sub,.small{font-size:10px;color:#a4b5c0}.stats{text-align:right;font-size:11px;line-height:1.5}
@@ -245,6 +245,33 @@ for(let i=0;i<ruinCount;i++){
 }
 // CC0 Kenney modular station parts create an authored abandoned research installation.
 (async()=>{const loader=await eclipseLoaderPromise;if(!loader)return;const urls=['assets/sci-fi/k-modular-space-corridor-wide.glb','assets/sci-fi/k-modular-space-room-large.glb','assets/sci-fi/k-space-station-wall-door.glb'];const spots=[[-8,0,-17],[0,0,-21],[8,0,-17]];for(let i=0;i<urls.length;i++){try{const part=(await loader.loadAsync(ECLIPSE_ASSET_BASE+urls[i])).scene;part.position.set(...spots[i]);part.rotation.y=i===1?Math.PI:0;part.scale.setScalar(i===1?1.8:1.35);part.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});scene.add(part);}catch(e){console.warn('Outpost asset unavailable',urls[i],e);}}})();
+// VESPER INDUSTRIAL RUIN: abandoned refinery vista inspired by the supplied visual target.
+const industrialSet=new THREE.Group();scene.add(industrialSet);
+const ruinSteel=new THREE.MeshStandardMaterial({color:0x263239,metalness:.78,roughness:.42});
+const rustSteel=new THREE.MeshStandardMaterial({color:0x554238,metalness:.68,roughness:.58});
+const hazardGlow=new THREE.MeshStandardMaterial({color:0x8eb6bd,emissive:0x315966,emissiveIntensity:1.15,metalness:.55,roughness:.32});
+function ruinBeam(x,y,z,w,h,d,material=ruinSteel,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.rotation.z=rz;m.castShadow=true;m.receiveShadow=true;industrialSet.add(m);return m;}
+function ruinPipe(a,b,r=.22,material=rustSteel){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),dir=bv.clone().sub(av);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,dir.length(),10),material);m.position.copy(av).add(bv).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());m.castShadow=true;m.receiveShadow=true;industrialSet.add(m);return m;}
+// Giant gantry, cross-braces, hanging pipes and tanks establish the refinery silhouette.
+for(const x of [-15,15]){ruinBeam(x,5.2,-27,.72,10.4,.8);ruinBeam(x,10.35,-27,1.25,.32,1.15,rustSteel);ruinBeam(x,3.1,-27,1.05,.35,1.15,rustSteel);for(let k=0;k<4;k++)ruinBeam(x+(k-1.5)*.19,5.4,-26.48,.055,8.1,.055,hazardGlow);}
+ruinBeam(0,10.1,-27,31,.48,.9);ruinBeam(0,9.65,-27,29,.16,1.2,rustSteel);
+for(const z of [-22,-31]){ruinBeam(0,7.3,z,30,.22,.32);for(const x of [-12,-6,0,6,12])ruinBeam(x,6.45,z,.12,1.7,.12,rustSteel);}
+ruinBeam(0,6.55,-27,24,.24,3.8);ruinBeam(0,6.72,-28.8,24,.12,.12,hazardGlow);
+for(const x of [-10,-7,7,10]){ruinPipe([x,8.6,-20],[x,8.6,-35],.2);ruinPipe([x,8.6,-35],[x,7.8,-38],.2,ruinSteel);}
+for(const x of [-19,19]){const tank=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.35,8.5,16,1),rustSteel);tank.position.set(x,4.25,-35);tank.castShadow=true;tank.receiveShadow=true;industrialSet.add(tank);const cap=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,.22,16),ruinSteel);cap.position.set(x,8.55,-35);industrialSet.add(cap);for(let k=0;k<5;k++)ruinBeam(x-1.55+k*.78,4.3,-32.86,.055,7.5,.055,hazardGlow);}
+for(let i=0;i<14;i++){const x=-17+i*2.6;ruinPipe([x,11.2,-19],[x+.25,11.2,-36],.075,i%3?ruinSteel:rustSteel);}
+for(let i=0;i<12;i++){const x=-13+i*2.35;ruinBeam(x,5.55,-24,.08,.95,.08,rustSteel,(i%2?.13:-.13));}
+// Authored industrial building, machinery, catwalk and pipe assets from the CC0 pack.
+(async()=>{const loader=await eclipseLoaderPromise;if(!loader)return;const entries=[
+ ['assets/buildings/k-city-industrial-building-a.glb',[-29,0,-39],18,0],
+ ['assets/buildings/k-city-industrial-building-h.glb',[29,0,-43],20,Math.PI],
+ ['assets/buildings/k-city-industrial-detail-tank.glb',[-20,0,-24],8,0],
+ ['assets/buildings/k-factory-machine-fortified.glb',[0,0,-39],10,Math.PI],
+ ['assets/buildings/k-factory-catwalk-straight.glb',[0,6.7,-28],28,0],
+ ['assets/buildings/k-factory-pipe-large-long.glb',[-8,7.9,-33],17,Math.PI/2],
+ ['assets/buildings/k-factory-pipe-large-long.glb',[8,7.9,-33],17,Math.PI/2],
+ ['assets/buildings/k-city-industrial-chimney-large.glb',[23,0,-23],8,0]
+ ];for(const [url,pos,targetWidth,yaw] of entries){try{const model=(await loader.loadAsync(ECLIPSE_ASSET_BASE+url)).scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),scale=targetWidth/Math.max(size.x,.001);model.scale.setScalar(scale);model.position.set(pos[0],pos[1]-bounds.min.y*scale,pos[2]);model.rotation.y=yaw;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){if(m.roughness!==undefined)m.roughness=Math.min(.82,Math.max(.34,m.roughness));if('envMapIntensity'in m)m.envMapIntensity=1.25;}}}});scene.add(model);}catch(e){console.warn('Industrial asset unavailable:',url,e);}}})();
 // VESPER OPEN WORLD: broad terrain dressing, alien growth, wreckage and navigable landmarks.
 // Se conserva groundMat procedural definido arriba para el terreno.
 for(let i=0;i<115;i++){const a=Math.random()*Math.PI*2,r=9+Math.random()*75,x=Math.cos(a)*r,z=Math.sin(a)*r;const rockMat=new THREE.MeshPhysicalMaterial({color:[0x303a3b,0x41433e,0x202d32,0x4b5148][i%4],roughness:.88+Math.random()*.1,metalness:.015,bumpMap:bumpTex,bumpScale:.035});const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.45+Math.random()*1.5,1),rockMat);rock.position.set(x,.25,z);rock.scale.set(.8+Math.random()*.8,.45+Math.random()*.8,.8+Math.random()*.8);rock.rotation.set(Math.random(),Math.random()*6,Math.random());rock.castShadow=true;rock.receiveShadow=true;scene.add(rock)}
