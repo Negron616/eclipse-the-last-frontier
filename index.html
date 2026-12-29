@@ -111,6 +111,8 @@ body.hud-minimal #bottom .health { display:none !important; }
 @media (orientation: portrait) {
   #runtimeStatus { display: none !important; }
 }
+
+#battleUI{display:none;position:fixed;inset:0;z-index:25;pointer-events:auto;background:linear-gradient(180deg,rgba(3,8,13,.18),rgba(3,8,13,.88));padding:12px;align-items:flex-end;justify-content:center;font-family:system-ui,sans-serif}#battlePanel{width:min(760px,100%);background:rgba(7,15,23,.94);border:1px solid #6d8793;border-radius:16px;padding:12px;box-shadow:0 12px 42px #000b;backdrop-filter:blur(12px)}#battleTitle{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:900;letter-spacing:.12em;font-size:12px;color:#e9f4f6}#battleOrder{font-size:10px;color:#9fb7c0;margin:7px 0}#battleTargets{display:flex;gap:6px;overflow-x:auto;padding:5px 0 9px}#battleTargets button{flex:1;min-width:86px;height:auto;min-height:48px;border-radius:9px;padding:6px;font-size:9px;white-space:normal}#battleTargets button.selected{border-color:#8be8f0;background:#24525a}#battleActions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#battleActions button{width:100%;height:46px;border-radius:9px;font-size:10px}#battleInfo{font-size:10px;color:#b6c8ce;margin-top:8px;min-height:16px}@media(max-width:600px){#battleUI{padding:8px}#battlePanel{padding:9px}#battleActions{grid-template-columns:repeat(2,1fr)}#battleActions button{height:42px}#battleTargets button{min-width:75px}}
 </style>
 </head>
 <body>
@@ -127,6 +129,8 @@ body.hud-minimal #bottom .health { display:none !important; }
 <div class="actions"><button id="equipBlade">EQUIPAR HOJA</button><button id="upgrade">MEJORAR RIFLE · 50 CR / 2 NÚC</button></div>
 <div class="actions"><button id="craftArmor">ARMADURA · 80 CR / 2 NÚC</button><button id="craftMed">FABRICAR BOTIQUÍN · 35 CR</button></div><div class="actions"><button id="useMed">USAR BOTIQUÍN · +45 HP</button><button id="saveGame">GUARDAR PARTIDA</button></div><div class="actions"><button id="closeBag2">VOLVER</button></div>
 <p class="dim">Mejorar consume créditos y núcleos. El botín se recupera al derrotar enemigos.</p></div></div>
+
+<div id="battleUI"><div id="battlePanel"><div id="battleTitle"><span>⚔ ECLIPSE · ENCUENTRO</span><span id="battleRound">RONDA 1</span></div><div id="battleOrder">ORDEN · ESCUADRÓN ECLIPSE</div><div id="battleTargets"></div><div id="battleActions"><button id="battleAttack">ATACAR</button><button id="battleSkill">HABILIDAD</button><button id="battleGuard">DEFENDER</button><button id="battleItem">BOTIQUÍN</button></div><div id="battleInfo">Selecciona una acción para continuar.</div></div></div>
 <div id="overlay"><div class="card"><div class="tag">OPERACIÓN 001 · COLONIA PERDIDA</div><h1>ECLIPSE<span class="red">.</span></h1><div class="tag">VESPER: THE LAST FRONTIER · VERSION 5.1.0</div><p><b>VESPER OUTPOST</b><br>Lidera una escuadra de ECLIPSE DIVISION, combate criaturas mutadas, recupera tecnología perdida, mejora tu equipo y enfrenta amenazas mayores en VESPER. Tu progreso se guarda en este dispositivo.<br><small>3D Soldier: Sci-Fi Trooper by vinish.dev · CC BY 4.0</small></p><button class="primary" id="start">INICIAR / CONTINUAR</button><button id="newGame" style="width:100%;height:38px;border-radius:9px;margin-top:8px">NUEVA PARTIDA</button><p class="small">Requiere conexión a internet para cargar el motor 3D desde la biblioteca externa.</p></div></div>
 <script>
 window.__eclipseModuleReady=false;
@@ -789,7 +793,7 @@ box(rightArm,.12,.12,.25,trim,0,-.12,-1.2);
 const blade=new THREE.Group();rightArm.add(blade);blade.position.set(0,-.38,-.08);const bladeMesh=box(blade,.09,.08,1.15,mat(0x8fd4df,.8,.2),0,0,-.48);bladeMesh.material.emissive=new THREE.Color(0x176879);bladeMesh.material.emissiveIntensity=.8;
 eclipseMountWeaponSocket();
 let animClock=0,attackAnim=0,shotAnim=0,breathClock=0,hitFlash=0,aimBlend=0,reloadElapsed=0,reloadDuration=0;
-const enemies=[];const acidShots=[];const lootDrops=[];let hitStopFrames=0,chargeFrames=0,chargeActive=false;const impactDebris=[];let dodgeTime=0,dodgeCooldown=0,specialCooldown=0,bossSpawned=false;const enemyMat=mat(0x263f3b,.32,.72),enemyDark=mat(0x111c20,.45,.5),enemyGlow=new THREE.MeshStandardMaterial({color:0xf05b51,emissive:0xa51e26,emissiveIntensity:2.1});
+let battleMode=false,battleRound=1,battleActor=0,battleTarget=0,battleGuard=new Set(),battleParty=[];const enemies=[];const acidShots=[];const lootDrops=[];let hitStopFrames=0,chargeFrames=0,chargeActive=false;const impactDebris=[];let dodgeTime=0,dodgeCooldown=0,specialCooldown=0,bossSpawned=false;const enemyMat=mat(0x263f3b,.32,.72),enemyDark=mat(0x111c20,.45,.5),enemyGlow=new THREE.MeshStandardMaterial({color:0xf05b51,emissive:0xa51e26,emissiveIntensity:2.1});
 function spawnEnemy(){let a=Math.random()*Math.PI*2,r=12+Math.random()*13,g=new THREE.Group();g.position.set(Math.cos(a)*r,0,Math.sin(a)*r);const roll=Math.random();const type=roll<.30?'runner':roll<.55?'spitter':roll<.78?'brute':'stalker';
 let scale=type==='brute'?1.35:type==='runner'?.82:type==='stalker'?1.08:1;g.scale.setScalar(scale);
 let torso=sphere(g,.68,enemyMat,0,.82,0);torso.scale.set(type==='brute'?1.35:1.15,1.0,.82);let chest=sphere(g,.42,enemyDark,0,.83,-.32);chest.scale.set(1,.8,.45);let head=sphere(g,.38,enemyMat,0,1.52,-.08);head.scale.set(1.05,.8,1.12);
@@ -894,7 +898,7 @@ function pickEnemyAt(clientX,clientY){
 }
 function nearest(){if(lockedEnemy&&enemies.includes(lockedEnemy))return lockedEnemy;let best=null,d0=1e9;for(let e of enemies){let d=e.g.position.distanceTo(player.position);if(d<d0){d0=d;best=e}}return best}
 function dropLoot(pos,cr,core){const g=new THREE.Group();g.position.copy(pos);const gold=mat(0xe7b84e,.7,.22),cyan=new THREE.MeshStandardMaterial({color:0x70f5ff,emissive:0x1594a2,emissiveIntensity:2});const coin=new THREE.Mesh(new THREE.OctahedronGeometry(.28,0),gold);coin.position.y=.55;g.add(coin);const ring=new THREE.Mesh(new THREE.TorusGeometry(.48,.045,8,24),cyan);ring.rotation.x=Math.PI/2;ring.position.y=.12;g.add(ring);const beam=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1.45,8),new THREE.MeshBasicMaterial({color:0x5debf5,transparent:true,opacity:.55}));beam.position.y=.9;g.add(beam);scene.add(g);let physicsBody=null;try{const p=window.__eclipsePhysics,J=p?.Jolt;if(p&&J){const shape=new J.SphereShape(.28,null),settings=new J.BodyCreationSettings(shape,new J.RVec3(pos.x,pos.y+1.1,pos.z),J.Quat.prototype.sIdentity(),J.EMotionType_Dynamic,1);settings.mRestitution=.28;physicsBody=p.bodyInterface.CreateBody(settings);p.bodyInterface.AddBody(physicsBody.GetID(),J.EActivation_Activate);J.destroy(settings);}}catch(err){console.warn('Loot physics fallback',err);}lootDrops.push({g,cr,core,phase:Math.random()*6.28,physicsBody});}
-function killEnemy(e){const at=e.g.position.clone();scene.remove(e.g);let ix=enemies.indexOf(e);if(ix>=0)enemies.splice(ix,1);if(lockedEnemy===e)setLock(null);kills++;xp+=e.type==='boss'?250:25;if(xp>=level*150){xp-=level*150;level++;maxHp+=5;hp=Math.min(maxHp,hp+15);say('NIVEL '+level+' ALCANZADO');saveGame(false)} $('kills').textContent=kills;let cr=10+Math.floor(Math.random()*16),core=Math.random()<.42?1:0;dropLoot(at,cr,core);say('BOTÍN EN EL SUELO · RECÓGELO');if(e.type==='boss'){$('bossHud').style.display='none';dropLoot(at,180,3);missionStage=3;say('ABOMINATION ELIMINADO · VESPER ASEGURADO');missionUpdate();saveGame(false)}if(!bossSpawned&&kills>=8&&missionStage>=2){spawnBoss();bossSpawned=true}if(enemies.length<7&&!bossSpawned)spawnEnemy()}
+function killEnemy(e){const at=e.g.position.clone();scene.remove(e.g);let ix=enemies.indexOf(e);if(ix>=0)enemies.splice(ix,1);if(lockedEnemy===e)setLock(null);kills++;xp+=e.type==='boss'?250:25;if(xp>=level*150){xp-=level*150;level++;maxHp+=5;hp=Math.min(maxHp,hp+15);say('NIVEL '+level+' ALCANZADO');saveGame(false)} $('kills').textContent=kills;let cr=10+Math.floor(Math.random()*16),core=Math.random()<.42?1:0;dropLoot(at,cr,core);say('BOTÍN EN EL SUELO · RECÓGELO');if(e.type==='boss'){$('bossHud').style.display='none';dropLoot(at,180,3);missionStage=3;say('ABOMINATION ELIMINADO · VESPER ASEGURADO');missionUpdate();saveGame(false)}if(!bossSpawned&&kills>=8&&missionStage>=2){spawnBoss();bossSpawned=true}if(enemies.length<7&&!bossSpawned&&!battleMode)spawnEnemy()}
 function spawnBoss(){let g=new THREE.Group();g.position.set(player.position.x+10,0,player.position.z-12);const shell=mat(0x302b38,.8,.28),red=new THREE.MeshStandardMaterial({color:0xff394d,emissive:0x9c1029,emissiveIntensity:2.3});const body=sphere(g,1.35,shell,0,1.65,0);body.scale.set(1.15,1.15,.9);sphere(g,.72,shell,0,3.05,-.05);sphere(g,.34,red,0,3.08,-.72);for(let x of [-1,1]){let arm=box(g,.58,1.7,.62,shell,x*1.5,1.65,0);arm.rotation.z=x*.18;let claw=sphere(g,.48,red,x*1.65,.65,-.12);let horn=box(g,.22,1.15,.22,shell,x*.55,3.85,.05);horn.rotation.z=x*.38}for(let x of [-.65,.65]){box(g,.55,1.2,.6,shell,x,.55,0)}for(let i=0;i<5;i++){let spike=box(g,.2,.7,.2,shell,(i-2)*.35,2.55,.65);spike.rotation.x=-.5}scene.add(g);enemies.push({g,hp:180,maxHp:180,speed:1.05,hit:0,legs:[],phase:0,torso:body,head:null,type:'boss',attack:1.5,lunge:0});$('bossHud').style.display='block';$('bossBar').style.width='100%';$('bossPhase').textContent='FASE I · CAZA';say('ALERTA · JEFE GIGANTE DETECTADO')}
 function dodge(){if(!playing||dodgeCooldown>0)return;dodgeTime=.34;dodgeCooldown=1.25;const dir=new THREE.Vector3(move.x,0,move.y);if(dir.length()<.1)dir.set(0,0,1);dir.normalize();dir.applyAxisAngle(new THREE.Vector3(0,1,0),player.rotation.y);player.position.addScaledVector(dir,2.6);player.rotation.y=Math.atan2(-dir.x,-dir.z);say('ESQUIVA');}
 function special(){if(!playing||specialCooldown>0||chargeActive)return;chargeActive=true;chargeFrames=40;attackAnim=.55;say('CARGANDO ECLIPSE · 40 FRAMES');}
@@ -951,7 +955,79 @@ function closeBag(){$('inventory').style.display='none';playing=true;last=perfor
 $('inventory').addEventListener('pointerdown',e=>{if(e.target===$('inventory'))closeBag()});$('inventory').querySelector('.modal').addEventListener('pointerdown',e=>e.stopPropagation());
 function craft(){if(credits<50||cores<2){say('REQUIERE 50 CRÉDITOS + 2 NÚCLEOS');return}credits-=50;cores-=2;weaponLevel++;damage+=.35;maxAmmo+=5;ammo=maxAmmo;gun.scale.z=1+weaponLevel*.12;gun.material.emissive=new THREE.Color(0x143d49);gun.material.emissiveIntensity=.25*weaponLevel;$('resources').textContent=credits+' CR · '+cores+' NÚC';say('RIFLE MEJORADO · MK.'+weaponLevel);refreshInventory();saveGame(false)}
 
-function update(dt){visualClock.time+=dt;eclipseSimulateCape(visualClock.time,Math.min(1,Math.hypot(move.x,move.y)));for(const fu of eclipseFogUniforms)fu.uTime.value=visualClock.time;
+
+function battleMessage(t){const n=$('battleInfo');if(n)n.textContent=t;}
+function battleAlive(){return enemies.filter(e=>e.hp>0);}
+function battleRender(){
+ const ui=$('battleUI');if(!ui)return;
+ $('battleRound').textContent='RONDA '+battleRound;
+ const actor=battleParty[battleActor];
+ $('battleOrder').textContent=actor?('TURNO '+(battleActor+1)+'/4 · '+actor.name+' · HP '+actor.hp+'/'+actor.maxHp):'TURNO ENEMIGO';
+ $('battleTargets').innerHTML='';
+ const list=battleAlive();
+ list.forEach((e,i)=>{const b=document.createElement('button');b.className=i===battleTarget?'selected':'';b.textContent=(e.type==='boss'?'JEFE':e.type.toUpperCase())+' · '+Math.max(0,Math.ceil(e.hp))+' HP';b.onclick=()=>{battleTarget=i;battleRender()};$('battleTargets').appendChild(b)});
+ $('battleAttack').disabled=!actor||actor.hp<=0;$('battleSkill').disabled=!actor||actor.hp<=0;$('battleGuard').disabled=!actor||actor.hp<=0;$('battleItem').disabled=!actor||actor.hp<=0||medkits<=0;
+ $('battleUI').style.display='flex';
+}
+function startBattle(){
+ if(battleMode||!playing||!enemies.length)return;
+ battleMode=true;battleRound=1;battleActor=0;battleTarget=0;battleGuard.clear();
+ battleParty=[{name:'COMANDANTE',hp,hpRef:'player',maxHp},{name:'BREACHER',hp:100,maxHp:100},{name:'VANGUARDIA',hp:100,maxHp:100},{name:'TÉCNICO',hp:100,maxHp:100}];
+ $('stick').style.display='none';$('quick').style.display='none';$('bottom').style.display='none';$('miniWrap').style.display='none';
+ battleMessage('¡CONTACTO HOSTIL! Elige una acción para cada integrante.');
+ battleRender();
+}
+function battleFinish(){
+ battleMode=false;$('battleUI').style.display='none';$('stick').style.display='block';$('quick').style.display='flex';$('bottom').style.display='flex';$('miniWrap').style.display='block';
+ battleGuard.clear();battleMessage('');say('ZONA ASEGURADA · EXPLORA VESPER');saveGame(false);
+}
+function battleEnemyPhase(){
+ battleMessage('FASE ENEMIGA · ¡Prepárate!');
+ const foes=battleAlive();
+ for(const e of foes){
+  const alive=battleParty.filter(p=>p.hp>0);if(!alive.length)break;
+  const target=alive[Math.floor(Math.random()*alive.length)];
+  const raw=e.type==='boss'?22:e.type==='brute'?14:e.type==='runner'?8:10;
+  const damage=Math.max(1,Math.ceil(raw*(battleGuard.has(target.name)?.35:1)));
+  target.hp=Math.max(0,target.hp-damage);
+  if(target.hpRef==='player'){hp=target.hp;$('hp').textContent=hp;$('hpbar').style.width=(hp/maxHp*100)+'%';}
+  battleMessage(e.type.toUpperCase()+' ataca a '+target.name+' · -'+damage+' HP');
+ }
+ battleGuard.clear();
+ if(battleParty[0].hp<=0){battleMode=false;$('battleUI').style.display='none';playing=false;$('overlay').style.display='flex';$('start').textContent='REINTENTAR OPERACIÓN';say('COMANDANTE CAÍDO · OPERACIÓN FALLIDA');return;}
+ battleRound++;battleActor=0;battleTarget=0;battleRender();
+}
+function battleAdvance(){
+ if(!battleAlive().length){battleFinish();return;}
+ battleActor++;
+ while(battleActor<4&&battleParty[battleActor].hp<=0)battleActor++;
+ if(battleActor>=4){battleEnemyPhase();return;}
+ battleRender();
+}
+function battleAct(kind){
+ if(!battleMode)return;
+ const actor=battleParty[battleActor],foes=battleAlive();if(!actor||actor.hp<=0||!foes.length)return;
+ const target=foes[Math.min(battleTarget,foes.length-1)];
+ if(kind==='guard'){battleGuard.add(actor.name);battleMessage(actor.name+' adopta posición defensiva.');battleAdvance();return;}
+ if(kind==='item'){
+  if(medkits<=0){battleMessage('No quedan botiquines.');return;}
+  medkits--;const heal=Math.min(actor.maxHp-actor.hp,45);actor.hp+=heal;
+  if(actor.hpRef==='player'){hp=actor.hp;$('hp').textContent=hp;$('hpbar').style.width=(hp/maxHp*100)+'%';}
+  battleMessage(actor.name+' recupera '+heal+' HP.');battleAdvance();return;
+ }
+ if(kind==='skill'){
+  if(target){const damage=actor.hpRef==='player'?18+weaponLevel*2:12;target.hp-=damage;target.hitReact=1;battleMessage(actor.name+' usa SOBRECARGA · '+damage+' daño.');}
+ }else if(target){
+  const damage=actor.hpRef==='player'?(equipped==='shotgun'?24:equipped==='blade'?15:12+weaponLevel*2):8+Math.floor(Math.random()*5);
+  target.hp-=damage;target.hitReact=1;battleMessage(actor.name+' ataca · '+damage+' daño.');
+ }
+ if(target&&target.hp<=0)killEnemy(target);
+ battleTarget=0;
+ if(!battleAlive().length){battleFinish();return;}
+ battleAdvance();
+}
+$('battleAttack').onclick=()=>battleAct('attack');$('battleSkill').onclick=()=>battleAct('skill');$('battleGuard').onclick=()=>battleAct('guard');$('battleItem').onclick=()=>battleAct('item');
+\nfunction update(dt){visualClock.time+=dt;eclipseSimulateCape(visualClock.time,Math.min(1,Math.hypot(move.x,move.y)));for(const fu of eclipseFogUniforms)fu.uTime.value=visualClock.time;
  if(chargeActive&&playing){chargeFrames--;if(chargeFrames<=0)releaseEclipse();}
  if(hitStopFrames>0){hitStopFrames--;return;}
  for(let i=ejectedCasings.length-1;i>=0;i--){const c=ejectedCasings[i];c.life-=dt;c.vel.y-=8*dt;c.mesh.position.addScaledVector(c.vel,dt);c.mesh.rotation.x+=dt*9;c.mesh.rotation.z+=dt*6;if(c.life<=0){scene.remove(c.mesh);ejectedCasings.splice(i,1);}}
@@ -963,7 +1039,7 @@ for(const mixer of eclipseModelMixers)mixer.update(dt);for(const m of rippleMats
  redLight.intensity=31+Math.sin(visualClock.time*2.1)*3.5;eclipseGlow.intensity=61+Math.sin(visualClock.time*.35)*5;
  for(const p of smoke){p.phase+=dt*.22;p.mesh.position.y=p.baseY+Math.sin(visualClock.time*.55+p.phase)*.42;p.mesh.position.x+=Math.sin(visualClock.time*.18+p.phase)*dt*.12;p.mesh.material.opacity=.07+.045*(.5+.5*Math.sin(visualClock.time*.7+p.phase));}
  for(let i=0;i<godRays.length;i++){godRays[i].material.opacity=.035+.025*(.5+.5*Math.sin(visualClock.time*.8+i*2.1));godRays[i].rotation.y=visualClock.time*.025+i;}
- if(!playing)return;const inputBlend=1-Math.exp(-dt*18);move.x+=(joyRaw.x-move.x)*inputBlend;move.y+=(joyRaw.y-move.y)*inputBlend;fireCooldown-=dt;slashCooldown-=dt;abilityTime-=dt;dodgeCooldown-=dt;specialCooldown-=dt;dodgeTime=Math.max(0,dodgeTime-dt);if(reloadTime>0){reloadTime-=dt;reloadElapsed+=dt;if(reloadTime<=0){if(reloadWeapon==='shotgun'){let take=Math.min(12-shotgunAmmo,shotgunReserve);shotgunAmmo+=take;shotgunReserve-=take;say('ESCOPETA LISTA')}else if(reloadWeapon==='rifle'){let take=Math.min(maxAmmo-ammo,reserve);ammo+=take;reserve-=take;say('RIFLE LISTO')}reloadWeapon=null;reloadElapsed=0;syncWeapon();saveGame(false)}}let v=new THREE.Vector3(move.x*Math.cos(cameraYaw)+move.y*Math.sin(cameraYaw),0,-move.x*Math.sin(cameraYaw)+move.y*Math.cos(cameraYaw));if(v.length()>1)v.normalize();player.position.addScaledVector(v,dt*5);player.position.x=THREE.MathUtils.clamp(player.position.x,-82,82);player.position.z=THREE.MathUtils.clamp(player.position.z,-82,82);if(v.length()>.05){player.rotation.y=Math.atan2(-v.x,-v.z)}
+ if(!playing)return;if(battleMode)return;if(enemies.some(e=>e.g.position.distanceTo(player.position)<13)){startBattle();return;}const inputBlend=1-Math.exp(-dt*18);move.x+=(joyRaw.x-move.x)*inputBlend;move.y+=(joyRaw.y-move.y)*inputBlend;fireCooldown-=dt;slashCooldown-=dt;abilityTime-=dt;dodgeCooldown-=dt;specialCooldown-=dt;dodgeTime=Math.max(0,dodgeTime-dt);if(reloadTime>0){reloadTime-=dt;reloadElapsed+=dt;if(reloadTime<=0){if(reloadWeapon==='shotgun'){let take=Math.min(12-shotgunAmmo,shotgunReserve);shotgunAmmo+=take;shotgunReserve-=take;say('ESCOPETA LISTA')}else if(reloadWeapon==='rifle'){let take=Math.min(maxAmmo-ammo,reserve);ammo+=take;reserve-=take;say('RIFLE LISTO')}reloadWeapon=null;reloadElapsed=0;syncWeapon();saveGame(false)}}let v=new THREE.Vector3(move.x*Math.cos(cameraYaw)+move.y*Math.sin(cameraYaw),0,-move.x*Math.sin(cameraYaw)+move.y*Math.cos(cameraYaw));if(v.length()>1)v.normalize();player.position.addScaledVector(v,dt*5);player.position.x=THREE.MathUtils.clamp(player.position.x,-82,82);player.position.z=THREE.MathUtils.clamp(player.position.z,-82,82);if(v.length()>.05){player.rotation.y=Math.atan2(-v.x,-v.z)}
 // Walk/run cycle and readable weapon/ melee poses
 const speedBlend=THREE.MathUtils.clamp(v.length(),0,1);animClock+=dt*(speedBlend>.48?15:8.2);breathClock+=dt;const moving=speedBlend>.05;const run=speedBlend>.48;const stride=moving?Math.sin(animClock)*(run?.9:.53):0;const opposite=Math.sin(animClock+Math.PI);
 weaponKick=Math.max(0,weaponKick-dt*(equipped==='shotgun'?7.5:10.5));weaponKickSide*=Math.max(0,1-dt*13);cameraKick=Math.max(0,cameraKick-dt*3.8);
