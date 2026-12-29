@@ -988,7 +988,7 @@ function battleEnemyPhase(){
   const alive=battleParty.filter(p=>p.hp>0);if(!alive.length)break;
   const target=alive[Math.floor(Math.random()*alive.length)];
   const raw=e.type==='boss'?22:e.type==='brute'?14:e.type==='runner'?8:10;
-  const damage=Math.max(1,Math.ceil(raw*(battleGuard.has(target.name)?.35:1)));
+  const damage=Math.max(1,Math.ceil(raw*((battleGuard.has(target.name) ? 0.35 : 1))));
   target.hp=Math.max(0,target.hp-damage);
   if(target.hpRef==='player'){hp=target.hp;$('hp').textContent=hp;$('hpbar').style.width=(hp/maxHp*100)+'%';}
   battleMessage(e.type.toUpperCase()+' ataca a '+target.name+' · -'+damage+' HP');
