@@ -232,7 +232,7 @@ const isMobileVisual=matchMedia('(max-width: 700px)').matches;
 const mat=(color,metalness=.35,roughness=.55)=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,envMapIntensity:1.15,clearcoat:metalness>.5?.42:.08,clearcoatRoughness:.28});
 function box(parent,w,h,d,material,x,y,z){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function sphere(parent,r,material,x,y,z){let o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x332d29);scene.fog=new THREE.FogExp2(0x51443a,.008);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x252d32);scene.fog=new THREE.FogExp2(0x39444a,.0074);
 // Procedural studio-sky environment map: gives metal, visor and wet surfaces coherent reflections without a heavy HDR download.
 const envCanvas=document.createElement('canvas');envCanvas.width=512;envCanvas.height=256;
 const envCtx=envCanvas.getContext('2d');const envGrad=envCtx.createLinearGradient(0,0,0,256);
@@ -250,7 +250,7 @@ const envTex=new THREE.CanvasTexture(envCanvas);envTex.mapping=THREE.Equirectang
 const camera=new THREE.PerspectiveCamera(isMobileVisual?54.4:37.8,innerWidth/innerHeight,.1,150);
 camera.userData.lens="35mm full-frame equivalent";
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileVisual?1.25:1.8));renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.08:1.12;renderer.useLegacyLights=false;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=isMobileVisual?1.1:1.14;renderer.useLegacyLights=false;
 // Texture filtering: sharper PBR detail at oblique camera angles without increasing render resolution.
 const eclipseAnisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),isMobileVisual?4:12);
 // Shared micro-surface atlas for imported armor, creature shells and industrial GLBs.
@@ -303,13 +303,15 @@ window.__eclipsePBR={create(color=0x87949a,roughness=.48,metalness=.55){const m=
 })();
 
 scene.add(new THREE.HemisphereLight(0xc5d6df,0x20251f,1.28));
-const fillLight=new THREE.DirectionalLight(0x8296a5,.38);fillLight.position.set(12,9,-18);scene.add(fillLight);
+const fillLight=new THREE.DirectionalLight(0x8296a5,.48);fillLight.position.set(12,9,-18);scene.add(fillLight);
+// Cinematic cool rim light separates armor and silhouettes from Vesper fog without extra shadow-map cost.
+const eclipseRimLight=new THREE.DirectionalLight(0x78b9c8,.62);eclipseRimLight.position.set(18,12,-24);scene.add(eclipseRimLight);
 const warmBounce=new THREE.PointLight(0xe7a36b,7,34);warmBounce.position.set(-12,3,8);scene.add(warmBounce);
 const skyDome=new THREE.Mesh(new THREE.SphereGeometry(145,32,20),new THREE.MeshBasicMaterial({color:0x182735,side:THREE.BackSide}));
 scene.add(skyDome);
 const eclipseGlow=new THREE.PointLight(0x8c3545,65,95);eclipseGlow.position.set(18,25,-48);scene.add(eclipseGlow);
 
-const key=new THREE.DirectionalLight(0xffbd78,2.15);key.position.set(-34,10,28);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?1024:2048,isMobileVisual?1024:2048);key.shadow.camera.left=-30;key.shadow.camera.right=30;key.shadow.camera.top=30;key.shadow.camera.bottom=-30;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?2.5:4;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
+const key=new THREE.DirectionalLight(0xffbd78,2.28);key.position.set(-34,10,28);key.castShadow=true;key.shadow.mapSize.set(isMobileVisual?1024:2048,isMobileVisual?1024:2048);key.shadow.camera.left=-30;key.shadow.camera.right=30;key.shadow.camera.top=30;key.shadow.camera.bottom=-30;key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.radius=isMobileVisual?2.5:4;key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00018;scene.add(key);
 const redLight=new THREE.PointLight(0xb53c48,27,28);redLight.position.set(10,5,-14);scene.add(redLight);
 // Procedural Vesper ground: layered mineral/moss texture, wet clear-coat and subtle terrain relief.
 // VESPER CINEMATIC SURFACE SET: high-resolution albedo, roughness and micro-normal style bump maps.
